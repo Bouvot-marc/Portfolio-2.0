@@ -1,13 +1,11 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Portfolio Marc BOUVOT</title>
-    <link rel = "stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
-
-
 <body>
 
 <!--Ajouter des effets lorsque l'on survole les onglets-->
@@ -27,20 +25,57 @@
   </nav>
 </header>
 
-<h1>Bienvenue sur mon Portfolio</h1>
+<main>
+  <h1>Bienvenue sur mon Portfolio</h1>
 
-<!--Intégrer un pad avec des effets pour ma présentation-->
+  <div class="cards-grid">
+    <section class="card" id="presentation">
+      <h2>Présentation</h2>
+      <p>Je m'appelle <strong>Marc Bouvot</strong>, né le 22 août 2007. J'habite au 11 Rue d'Archamp, 25640 Pouligney.</p>
+      <p>Étudiant au <strong>Lycée Louis Pergaud</strong> à Besançon, je vise l'obtention du <strong>BTS SIO</strong> (Services Informatiques aux Organisations).</p>
+      <p>J'ai choisi le parcours <strong>Solutions d'Infrastructure, Système et Réseaux (SISR)</strong> à partir du 2ᵉ semestre, car il correspond à mes projets d'avenir.</p>
+    </section>
 
-<p>Je m'appelle Marc Bouvot, j'ai 18 ans et je suis étudiant en BTS SIO (Service Informatique aux Organisations).</p>
 
-<!--Intégrer un pad pour naviguer sur mes passions (une page html par passion)!!!-->
+    <section class="card" id="musique">
+      <p>J'aime la musique, j'en écoute beaucoup. J'affectionne particulièrement le <strong>rap américain</strong>, le <strong>métal</strong> et le <strong>rock</strong>. 
+      <br>Voici une liste de mes artistes et albums favoris :</p>
+      <ol class="artist-list">
+        <li><a href="Artistes/A$AP Rocky.jpg" target="_blank"><strong>A$AP Rocky</strong></a> — <a href="https://www.deezer.com/fr/album/85532802" target="_blank">Long Live A$AP</a></li>
+        <li><a href="Artistes/Ken Carson.jpg" target="_blank"><strong>Ken Carson</strong></a> — <a href="https://www.deezer.com/fr/album/498395131" target="_blank">A Great Chaos</a></li>
+        <li><a href="Artistes/Metro Boomin.jpg" target="_blank"><strong>Metro Boomin</strong></a> — <a href="https://www.deezer.com/fr/album/382760377" target="_blank">Heroes & Villains</a></li>
+        <li><a href="Artistes/Mobb Deep.jpg" target="_blank"><strong>Mobb Deep</strong></a> — <a href="https://www.deezer.com/fr/album/114005" target="_blank">The Infamous</a></li>
+        <li><a href="Artistes/Kendrick Lamar.jpg" target="_blank"><strong>Kendrick Lamar</strong></a> — <a href="https://www.deezer.com/fr/album/674017741" target="_blank">GNX</a></li>
+        <li><a href="Artistes/Playboi Carti.jpg" target="_blank"><strong>Playboi Carti</strong></a> — <a href="https://www.deezer.com/fr/album/14049124" target="_blank">In Abundance</a></li>
+        <li><a href="Artistes/Denzel Curry.jpg" target="_blank"><strong>Denzel Curry</strong></a> — <a href="https://www.deezer.com/fr/album/98185622" target="_blank">Zuu</a></li>
+        <li><a href="Artistes/Nas.jpg" target="_blank"><strong>Nas</strong></a> — <a href="https://www.deezer.com/fr/album/249546492" target="_blank">King's Disease II</a></li>
+        <li><a href="Artistes/Rammstein.jpeg" target="_blank"><strong>Rammstein</strong></a> — <a href="https://www.deezer.com/fr/album/300190487" target="_blank">Zeit</a></li>
+        <li><a href="Artistes/Eminem.jpg" target="_blank"><strong>Eminem</strong></a> — <a href="https://www.deezer.com/fr/album/72000342" target="_blank">Kamikaze</a></li>
+        <li><a href="Artistes/21 Savage.jpg" target="_blank"><strong>21 Savage</strong></a> — <a href="https://www.deezer.com/fr/album/50762752" target="_blank">Without Warning</a></li>
+        <li><a href="Artistes/Futur.jpg" target="_blank"><strong>Futur</strong></a> — <a href="https://www.deezer.com/fr/album/563224412" target="_blank">We don't trust you (Red Smoke)</a></li>
+        <li><a href="Artistes/Kanye West.jpg" target="_blank"><strong>Kanye West</strong></a> — <a href="https://www.deezer.com/fr/album/86994002" target="_blank">Graduation</a></li>
+        <li><a href="Artistes/Nav.jpg" target="_blank"><strong>Nav</strong></a> — <a href="https://www.deezer.com/fr/album/44947721" target="_blank">Perfect Timing</a></li>
+        <li><a href="Artistes/AC DC.jpg" target="_blank"><strong>AC DC</strong></a> — <a href="https://www.deezer.com/fr/album/9410086" target="_blank">Highway to Hell (single)</a></li>
+      </ol>
+      <img src = "Artistes/Rap Américain.jpg" title = "Illustration du rap américain" alt = "Photo d'illustration du rap américain" height = "300" width = "500">
+    </section>
+  </div>
+</main>
 
-</body>
-
-<!--Bloquer le pied de page en bas de la page !!!-->
+ <div class="cards-grid">
+  <section class="card" id="automobile">
+    Je suis aussi un grand passionné d'<strong>automobile</strong> et de <strong>moto</strong>, notamment de sport automobile et moto-cycliste comme
+    <br>la <a href = "Sport_auto/f1.jpg" target = "_blank"> <strong>Formule 1</strong></a>, le <a href = "Sport_auto/rallye.jpg" target = "_blank"> <strong>Rallye</strong></a>, le <a href = "Sport_auto/motoGP.jpeg" target = "_blank"> <strong>Moto GP</strong></a> ou encore le <a href = "Sport_auto/tourist trophy.jpg" target = "_blank"> <strong>Tourist Trophy</strong></a>. Ces sports sont pour moi remarquable car ils montrent comme chaque équipe travaille
+  <br>afin de se surpasser pour atteindre la perfection et espérer être la meilleure. Ces sport soulignent égalemment que chaque erreur à une réelle impacte 
+  <br>que se soit sur la victoire ou même sur la sécurité des pilotes. Il est donc nécessaire de s'entrainer sans relache afin d'optimiser les performances.
+  </p>
+  <img src = "Sport_auto/24-Heures-du-Mans.jpg" title = "Illustration Sport Automobile" alt = "Photo d'illustration de Sport Automobile" height = "300" width = "500">
+  </section>
+ </div>
 
 <footer>
   <p>©Portfolio Marc BOUVOT -- Tous droits réservés</p>
 </footer>
 
+</body>
 </html>

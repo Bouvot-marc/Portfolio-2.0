@@ -19,6 +19,7 @@ nav ul li a {
 
 nav ul li a:hover {
     background-color : #4878fd;
+    color : white;
     box-shadow: 4px 4px 25px white;
     border-radius: 10px;
     transform: scale(1.05);
@@ -28,7 +29,8 @@ nav ul li a:hover {
 
 body {
     font-family : Arial, sans-serif;
-    background-color : black;
+    background-color : rgb(0, 0, 0);
+    color : white;
 }
 
 header {
@@ -84,4 +86,135 @@ iframe:hover {
     box-shadow: 4px 4px 25px white;
 }
 
-/*
+a {
+    color : #4878fd;
+    text-decoration : none;
+}
+
+a:hover {
+    color : #4878fd;
+    text-decoration : none;
+    box-shadow: 4px 4px 25px white;
+    border-radius: 10px;
+    transform: scale(1.05);
+    transition-duration: 500ms;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 20px 10%;
+}
+
+@media (min-width: 900px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        margin: 20px 8%;
+    }
+}
+
+.card {
+    background: white;
+    color: #111;
+    border: 1px solid rgba(0,0,0,0.08);
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(72, 120, 253, 0.9);
+    box-shadow: 0 0 0 2px rgba(72, 120, 253, 0.35), 0 0 24px rgba(72, 120, 253, 0.45), 14px 16px 42px rgba(72, 120, 253, 0.50), 10px 12px 28px rgba(0,0,0,0.35);
+}
+
+.card h2 {
+    margin-top: 0;
+    color: #111;
+}
+
+.card img,
+.card iframe {
+    transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+}
+
+.card img:hover {
+    transform: translateY(-2px) scale(1.005);
+    box-shadow: 8px 10px 20px rgba(72, 120, 253, 0.22), 6px 8px 16px rgba(0,0,0,0.20);
+    filter: saturate(1.02);
+}
+
+.card iframe:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 14px 16px 42px rgba(72, 120, 253, 0.42), 10px 12px 28px rgba(0,0,0,0.30);
+    filter: saturate(1.05);
+}
+
+.artist-list {
+    padding-left: 1.2em;
+}
+
+.artist-list li {
+    margin: 6px 0;
+}
+
+#musique {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, 1100px);
+}
+
+#musique img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.card iframe {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.cv-iframe {
+    width: min(90%, 1400px);
+    height: 80vh;
+    margin: 20px auto 100px;
+    display: block;
+    border: none;
+    border-radius: 10px;
+    transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.cv-iframe:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 14px 16px 42px rgba(72, 120, 253, 0.42), 10px 12px 28px rgba(0,0,0,0.30);
+}
+
+.card form input,
+.card form textarea {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 6px;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.cert-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 0 12px;
+    border-radius: 10px;
+}
+
+.cert-links {
+    padding-left: 1.2em;
+}
+
+.cert-links li {
+    margin: 6px 0;
+}

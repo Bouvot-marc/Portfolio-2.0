@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Portfolio Marc BOUVOT</title>
     <link rel = "stylesheet" href="styles.css">
 </head>
@@ -25,7 +26,20 @@
   </nav>
 </header>
 
-<!--Créer un pad qui permet de m'envoyer directment un mail depuis le portfolio-->
+<main>
+  <div class="cards-grid">
+    <section class="card">
+      <h2>Me contacter</h2>
+      <p>Utilisez le formulaire ci-dessous pour m'envoyer un message.</p>
+      <form action="#" method="post">
+        <label><strong>Nom</strong><br><input type="text" name="nom"></label><br>
+        <label><strong>Email</strong><br><input type="email" name="email"></label><br>
+        <label><strong>Message</strong><br><textarea name="message" rows="6"></textarea></label><br>
+        <button type="submit">Envoyer</button>
+      </form>
+    </section>
+  </div>
+</main>
 
 </body>
 
