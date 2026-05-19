@@ -50,18 +50,25 @@
 
     <section class="card">
       <h2>Routage Inter-VLAN</h2>
-      <p>Design et implémentation d'une <strong>infrastructure réseau enterprise</strong> utilisant des <strong>VLANs</strong> pour segmenter une organisation multi-départements. Configuration complète d'une topologie réseau incluant commutateurs, routeur et services <strong>DHCP</strong>.</p>
-      <p>Livrables : <strong>8 services distincts</strong> (Direction, Examens, DRH, Emploi, Médecine, Assurance, Informatique, Serveurs) avec isolation de trafic, routage inter-VLAN optimisé et allocation dynamique d'adresses IP.</p>
-    
+      <p>Conception et déploiement d'une <strong>infrastructure réseau segmentée</strong> pour un environnement scolaire/administratif. Le projet vise à isoler les services par VLAN, garantir la continuité du service réseau et fournir une allocation d'adresses dynamique.</p>
+
+      <p><strong>Objectifs :</strong> sécuriser et segmenter le trafic entre services, fournir des services IP (DHCP, routage interne), dimensionner l'adressage pour ~200 postes et produire une documentation opérationnelle.</p>
+
+      <p><strong>Architecture & approche :</strong> topologie simulée avec <strong>1 routeur</strong>, <strong>5 switches</strong> et <strong>4 serveurs</strong>. Mise en place de <strong>8 VLANs</strong> (Direction, Examens, DRH, Emploi, Médecine, Assurance, Informatique, Serveurs). Plan d'adressage principal : <code>192.168.12.0/24</code> subdivisé en sous-réseaux selon les besoins. Mise en œuvre du routage inter-VLAN via SVI / ROAS selon le scénario, et trunks 802.1Q entre les commutateurs.</p>
+
+      <p><strong>Mon rôle :</strong> conception du plan d'adressage, configuration des équipements Cisco (IOS), création des pools DHCP, tests de connectivité et performances dans Cisco Packet Tracer, et rédaction de la documentation technique et des rapports de mise en œuvre.</p>
+
+      <p><strong>Résultats :</strong> infrastructure fonctionnelle validée par des tests (ping, routage, isolation inter-VLAN), production des configurations CLI, diagrammes/topologie, et rapport final. Le système permet une segmentation efficace du trafic et une gestion centralisée des adresses IP.</p>
+
+      <p><strong>Technologies & outils :</strong> Cisco IOS, IPv4, DHCP, 802.1Q (trunking), SVI/ROAS, Cisco Packet Tracer, Git pour le suivi des versions.</p>
     </section>
     <section class="card">
       <h2>Compétences</h2>
       <p>Compétences techniques développées lors de mes projets et formations :</p>
       <ul>
-        <li><strong>Web :</strong> HTML, CSS, notions de JavaScript</li>
-        <li><strong>Réseau :</strong> Cisco IOS; routage Inter-VLAN (ROAS &amp; SVI); Trunking 802.1Q; DHCP; planification d'adressage IP (CIDR/Subnetting); segmentation réseau et sécurité</li>
-        <li><strong>Administration :</strong> Subnetting (CIDR), gestion de serveurs, Linux (bases)</li>
-        <li><strong>Outils :</strong> Cisco Packet Tracer, Git</li>
+        <li><strong>Réseau :</strong> Cisco IOS; routage Inter-VLAN; Trunking 802.1Q; DHCP; planification d'adressage IP (CIDR/Subnetting); segmentation réseau et sécurité</li>
+        <li><strong>Administration :</strong> Subnetting (CIDR), gestion de serveurs</li>
+        <li><strong>Outils :</strong> Cisco Packet Tracer</li>
         <li><strong>Bonnes pratiques :</strong> documentation technique, planification d'architecture</li>
       </ul>
     </section>
