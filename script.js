@@ -8,12 +8,33 @@
      3. Cartes qui s'inclinent en 3D sous la souris
      4. Menu « burger » sur téléphone
      5. Nom de l'accueil tapé comme à la machine à écrire
+     6. Bouton « mode clair / sombre » (choix gardé en mémoire)
    Si l'utilisateur a demandé « moins d'animations » dans son
    système, on ne garde que des fondus (pas de mouvement).
    ========================================================= */
 
 // Indique au CSS que JavaScript fonctionne (voir ".js ..." dans styles.css)
 document.documentElement.classList.add("js");
+
+/* Thème clair / sombre : appliqué tout de suite, avant l'affichage de la page
+   (script.js est chargé dans le <head>), pour éviter un « flash » de la mauvaise couleur.
+   Ordre : 1) le choix du visiteur gardé en mémoire, 2) sinon le thème de son système. */
+const CLE_THEME = "portfolio-theme";
+const systemeClair = window.matchMedia("(prefers-color-scheme: light)");
+
+function themeEnregistre() {
+    try {
+        return localStorage.getItem(CLE_THEME); // "clair", "sombre" ou null
+    } catch (erreur) {
+        return null; // mémoire du navigateur bloquée : on suit le système
+    }
+}
+
+function appliquerTheme(theme) {
+    document.documentElement.classList.toggle("theme-clair", theme === "clair");
+}
+
+appliquerTheme(themeEnregistre() || (systemeClair.matches ? "clair" : "sombre"));
 
 document.addEventListener("DOMContentLoaded", function () {
     const moinsAnimations = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -23,6 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
     inclinaisonCartes(moinsAnimations);
     menuBurger();
     machineAEcrire(moinsAnimations);
+    boutonTheme();
 });
 
 
@@ -178,4 +200,49 @@ function machineAEcrire(moinsAnimations) {
     }
 
     setTimeout(taperLettre, 500);
+}
+
+
+/* 6. Bouton soleil / lune : passe du mode sombre au mode clair et garde le choix */
+function boutonTheme() {
+    const bouton = document.querySelector(".bouton-theme");
+    if (!bouton) {
+        return;
+    }
+
+    function mettreAJourBouton() {
+        const clair = document.documentElement.classList.contains("theme-clair");
+        const texte = clair ? "Passer en mode sombre" : "Passer en mode clair";
+        bouton.setAttribute("aria-label", texte);
+        bouton.title = texte;
+    }
+
+    bouton.addEventListener("click", function () {
+        const nouveau = document.documentElement.classList.contains("theme-clair") ? "sombre" : "clair";
+        const themeSysteme = systemeClair.matches ? "clair" : "sombre";
+        appliquerTheme(nouveau);
+        try {
+            if (nouveau === themeSysteme) {
+                // retour au même thème que le PC : on oublie le choix, le site suit de nouveau le PC tout seul
+                localStorage.removeItem(CLE_THEME);
+            } else {
+                localStorage.setItem(CLE_THEME, nouveau); // le choix reste pour les autres pages et la prochaine visite
+            }
+        } catch (erreur) {
+            // mémoire bloquée : le thème change quand même pour cette page
+        }
+        mettreAJourBouton();
+    });
+
+    // tant que le visiteur n'a rien forcé, le site suit en direct le thème du PC (Windows, macOS, téléphone)
+    if (systemeClair.addEventListener) {
+        systemeClair.addEventListener("change", function (evenement) {
+            if (!themeEnregistre()) {
+                appliquerTheme(evenement.matches ? "clair" : "sombre");
+                mettreAJourBouton();
+            }
+        });
+    }
+
+    mettreAJourBouton();
 }
