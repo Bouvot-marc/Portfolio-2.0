@@ -207,7 +207,7 @@ footer {
 
 .retour-haut:hover {
     text-decoration: none;
-    transform: translateY(-3px);
+    transform: translateY(-5px) scale(1.1);
     box-shadow: var(--lueur-blanche);
 }
 
@@ -216,9 +216,10 @@ footer {
 .js .retour-haut {
     opacity: 0;
     visibility: hidden;
-    translate: 0 20px;
-    scale: 0.8;
-    transition: opacity 300ms ease, visibility 300ms ease, translate 300ms ease, scale 300ms ease, transform var(--transition), box-shadow var(--transition);
+    translate: 0 40px;
+    scale: 0.6;
+    /* fondu + glissement depuis le bas avec un petit rebond */
+    transition: opacity 400ms ease, visibility 400ms ease, translate 450ms cubic-bezier(0.34, 1.56, 0.64, 1), scale 450ms cubic-bezier(0.34, 1.56, 0.64, 1), transform var(--transition), box-shadow var(--transition);
 }
 
 .js .retour-haut.visible {
@@ -481,6 +482,13 @@ button:hover,
     *::after {
         animation: none !important;
         transition: none !important;
+    }
+
+    /* le bouton ↑ garde un fondu doux, sans mouvement */
+    .js .retour-haut {
+        translate: none;
+        scale: none;
+        transition: opacity 300ms ease, visibility 300ms ease !important;
     }
 }
 
