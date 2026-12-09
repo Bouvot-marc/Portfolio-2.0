@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Expériences Professionnelles - Marc BOUVOT</title>
-    <link rel = "stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 
@@ -28,31 +28,118 @@
 <main>
   <h1>Mes Expériences Professionnelles</h1>
 
-  <div class="cards-grid">
-    <section class="card">
-      <h2>Sapeur-pompier volontaire</h2>
-      <p>Depuis le <strong>1er octobre 2023</strong>, je suis <strong>sapeur-pompier volontaire</strong> au sein du Centre d'Incendie et de Secours de <strong>Baume-les-Dames</strong>.</p>
-      <p>Je me suis engagé après avoir effectué <strong>quatre années</strong> en tant que Jeune Sapeur-Pompier au sein du même centre. Je suis également <strong>correspondant informatique</strong> pour plusieurs casernes : Baume-les-Dames, Rougemont, Moncey, Marchaux et Bouclans.</p>
-      <p>J'assure les <strong>dépannages informatiques</strong> ainsi que la transmission des informations du service informatique à l'ensemble des personnels des casernes.</p>
-      <p>Cette expérience m'a permis de développer des compétences essentielles telles que le <strong>travail en équipe</strong>, la <strong>gestion du stress</strong> et la <strong>prise de décision rapide</strong> dans des situations d'urgence.</p>
-      <p>Je souhaite, dans l'avenir, effectuer les tests de recrutement afin de devenir <strong>marin-pompier à Marseille</strong>. Ce projet me motive car il me permettrait de rejoindre un corps d'armée tout en étant au service de la population.</p>
-    </section>
+  <!-- Chiffres clés (tous tirés du texte de la page) -->
+  <ul class="chiffres">
+    <li class="chiffre"><strong>4 ans</strong> <span>de Jeune Sapeur-Pompier</span></li>
+    <li class="chiffre"><strong>2 ans</strong> <span>de mandat au Conseil Départemental</span></li>
+    <li class="chiffre"><strong>5 épisodes</strong> <span>de podcast réalisés</span></li>
+  </ul>
 
-    <section class="card">
-      <h2>Conseiller Départemental Junior</h2>
-      <p>Au cours de mes années de collège, de la quatrième à la troisième, j'ai eu l'opportunité de représenter les élèves de mon établissement au <strong>Conseil Départemental du Doubs</strong>.</p>
-      <p>En tant que <strong>Conseiller Départemental Junior</strong>, j'ai participé à diverses réunions et activités visant à promouvoir les relations entre la jeunesse et notre département.</p>
-      <p>Pendant mon mandat de <strong>deux ans</strong>, j'ai participé à la réalisation d'un podcast sur le harcèlement et le cyberharcèlement, en collaboration avec <strong>Radio Campus Besançon</strong>.</p>
-      <p>Ce podcast, intitulé <strong>Apprendre à souffrir</strong>, est réparti sur 5 épisodes d'environ 10 minutes. Cette expérience m'a permis de développer des compétences en communication, en organisation et en travail d'équipe, tout en renforçant mon engagement civique.</p>
-    </section>
+  <!-- Frise chronologique : de la plus récente à la plus ancienne -->
+  <ol class="frise">
 
-    <section class="card">
-      <h2>Stage de première année</h2>
-      <p>Dans le cadre de ma <strong>première année de BTS SIO</strong>, j'ai effectué un stage au <strong>Centre Hospitalier de Novillars</strong> afin de mettre en pratique mes connaissances et de découvrir le fonctionnement d'un service informatique.</p>
-      <p>Cette expérience m'a permis de mieux comprendre les exigences du métier, de mobiliser mes compétences informatiques et de découvrir l'organisation du travail au sein d'un établissement hospitalier.</p>
-      <p>Cette première immersion a renforcé mon autonomie, mon sens de l'organisation et ma capacité à m'adapter.</p>
-    </section>
-  </div>
+    <!-- Stage -->
+    <li class="etape">
+      <p class="etape-date"><time datetime="2026-05-26">26 mai</time> – <time datetime="2026-06-26">26 juin 2026</time></p>
+      <article class="card">
+        <div class="etape-entete">
+          <span class="etape-icone" aria-hidden="true">🏥</span>
+          <div>
+            <h2>Stage de première année</h2>
+            <p class="etape-lieu">Centre Hospitalier de Novillars</p>
+          </div>
+        </div>
+        <ul class="badges">
+          <li class="badge">BTS SIO 1re année</li>
+          <li class="badge">Service informatique</li>
+          <li class="badge">Hyper-V</li>
+          <li class="badge">Windows Server 2019</li>
+          <li class="badge">Windows 11</li>
+        </ul>
+        <p>Dans le cadre de ma <strong>première année de BTS SIO</strong>, j'ai effectué un stage au <strong>Centre Hospitalier de Novillars</strong> afin de mettre en pratique mes connaissances et de découvrir le fonctionnement d'un service informatique.</p>
+        <details>
+          <summary>En savoir plus</summary>
+          <p>Cette expérience m'a permis de mieux comprendre les exigences du métier, de mobiliser mes compétences informatiques et de découvrir l'organisation du travail au sein d'un établissement hospitalier.</p>
+          <p>Cette première immersion a renforcé mon autonomie, mon sens de l'organisation et ma capacité à m'adapter.</p>
+        </details>
+        <p class="etape-acquis">Ce que j'en retire</p>
+        <ul class="badges">
+          <li class="badge badge-acquis">Autonomie</li>
+          <li class="badge badge-acquis">Organisation</li>
+          <li class="badge badge-acquis">Adaptation</li>
+        </ul>
+      </article>
+    </li>
+
+    <!-- Sapeur-pompier volontaire -->
+    <li class="etape etape-en-cours">
+      <p class="etape-date"><time datetime="2023-10-01">Depuis oct. 2023</time> <span class="en-cours">en cours</span></p>
+      <article class="card">
+        <div class="etape-entete">
+          <span class="etape-icone" aria-hidden="true">🚒</span>
+          <div>
+            <h2>Sapeur-pompier volontaire</h2>
+            <p class="etape-lieu">Centre d'Incendie et de Secours de Baume-les-Dames</p>
+          </div>
+        </div>
+        <ul class="badges">
+          <li class="badge">Depuis le 1er octobre 2023</li>
+          <li class="badge">4 ans de JSP</li>
+        </ul>
+        <p>Depuis le <strong>1er octobre 2023</strong>, je suis <strong>sapeur-pompier volontaire</strong> au sein du Centre d'Incendie et de Secours de <strong>Baume-les-Dames</strong>.</p>
+        <details>
+          <summary>En savoir plus</summary>
+          <p>Je me suis engagé après avoir effectué <strong>quatre années</strong> en tant que Jeune Sapeur-Pompier au sein du même centre. Je suis également <strong>correspondant informatique</strong> pour plusieurs casernes : Baume-les-Dames, Rougemont, Moncey, Marchaux et Bouclans.</p>
+          <p>J'assure les <strong>dépannages informatiques</strong> ainsi que la transmission des informations du service informatique à l'ensemble des personnels des casernes.</p>
+          <p>Cette expérience m'a permis de développer des compétences essentielles telles que le <strong>travail en équipe</strong>, la <strong>gestion du stress</strong> et la <strong>prise de décision rapide</strong> dans des situations d'urgence.</p>
+          <p class="etape-projet">Je souhaite, dans l'avenir, effectuer les tests de recrutement afin de devenir <strong>marin-pompier à Marseille</strong>. Ce projet me motive car il me permettrait de rejoindre un corps d'armée tout en étant au service de la population.</p>
+        </details>
+        <p class="etape-acquis">Ce que j'en retire</p>
+        <ul class="badges">
+          <li class="badge badge-acquis">Travail en équipe</li>
+          <li class="badge badge-acquis">Gestion du stress</li>
+          <li class="badge badge-acquis">Prise de décision rapide</li>
+        </ul>
+      </article>
+    </li>
+
+    <!-- Conseiller Départemental Junior -->
+    <li class="etape">
+      <p class="etape-date"><time datetime="2020">2020</time> – <time datetime="2022">2022</time> <span class="etape-date-detail">Collège, 4e – 3e</span></p>
+      <article class="card">
+        <div class="etape-entete">
+          <span class="etape-icone" aria-hidden="true">🏛️</span>
+          <div>
+            <h2>Conseiller Départemental Junior</h2>
+            <p class="etape-lieu">Conseil Départemental du Doubs</p>
+          </div>
+        </div>
+        <ul class="badges">
+          <li class="badge">Mandat de 2 ans</li>
+          <li class="badge">Podcast</li>
+          <li class="badge">Radio Campus Besançon</li>
+        </ul>
+        <p>Au cours de mes années de collège, de la quatrième à la troisième, j'ai eu l'opportunité de représenter les élèves de mon établissement au <strong>Conseil Départemental du Doubs</strong>.</p>
+        <details>
+          <summary>En savoir plus</summary>
+          <p>En tant que <strong>Conseiller Départemental Junior</strong>, j'ai participé à diverses réunions et activités visant à promouvoir les relations entre la jeunesse et notre département.</p>
+          <p>Pendant mon mandat de <strong>deux ans</strong>, j'ai participé à la réalisation d'un podcast sur le harcèlement et le cyberharcèlement, en collaboration avec <strong>Radio Campus Besançon</strong>.</p>
+          <p>Ce podcast, intitulé <strong>Apprendre à souffrir</strong>, est réparti sur 5 épisodes d'environ 10 minutes. Cette expérience m'a permis de développer des compétences en communication, en organisation et en travail d'équipe, tout en renforçant mon engagement civique.</p>
+          <div class="card-actions">
+            <a class="bouton bouton-secondaire" href="https://campusbesancon.fr/podcasts/apprendre-a-souffrir/" target="_blank">Écouter le podcast</a>
+          </div>
+        </details>
+        <p class="etape-acquis">Ce que j'en retire</p>
+        <ul class="badges">
+          <li class="badge badge-acquis">Communication</li>
+          <li class="badge badge-acquis">Organisation</li>
+          <li class="badge badge-acquis">Travail d'équipe</li>
+          <li class="badge badge-acquis">Engagement civique</li>
+        </ul>
+      </article>
+    </li>
+
+  </ol>
 </main>
 
 <footer>

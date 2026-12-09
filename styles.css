@@ -632,6 +632,284 @@ button:hover,
 
 /* ----- Page Expériences professionnelles ----- */
 
+/* Chiffres clés en haut de page */
+.chiffres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));   /* 1 colonne sur téléphone, 3 sur PC */
+    gap: 12px;
+    list-style: none;
+    margin: 20px var(--marge-page);
+    padding: 0;
+}
+
+.chiffre {
+    padding: 14px 16px;
+    border: 1px solid var(--accent-clair);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--arrondi);
+    background-color: var(--accent-tres-clair);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.chiffre:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--lueur-bleue-douce);
+}
+
+.chiffre strong {
+    display: block;
+    font-size: 1.6em;
+    color: var(--texte);
+}
+
+.chiffre span {
+    color: var(--texte-doux);
+    font-size: 0.9em;
+}
+
+/* Frise chronologique : une ligne bleue, un point par expérience */
+.frise {
+    --frise-date: 170px;        /* largeur de la colonne des dates (écran large) */
+    --frise-ecart: 48px;        /* espace entre les dates et les cartes */
+    position: relative;
+    list-style: none;
+    margin: 28px var(--marge-page);
+    padding: 0 0 0 36px;
+}
+
+/* la ligne verticale */
+.frise::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 11px;
+    width: 3px;
+    border-radius: 2px;
+    background: linear-gradient(var(--accent), var(--accent-tres-clair));
+}
+
+.etape {
+    position: relative;
+    margin-bottom: 28px;
+}
+
+/* le point sur la ligne */
+.etape::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: -34px;
+    width: 20px;
+    height: 20px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    background-color: var(--fond);
+    box-shadow: 0 0 10px var(--accent-clair);
+    transition: background-color var(--transition), transform var(--transition);
+}
+
+/* au survol d'une expérience, son point s'allume */
+.etape:hover::before {
+    background-color: var(--accent);
+    transform: scale(1.25);
+}
+
+/* l'expérience en cours a un point qui pulse */
+.etape-en-cours::before {
+    background-color: var(--accent);
+    animation: pulsation 2s ease-in-out infinite;
+}
+
+@keyframes pulsation {
+    0%, 100% { box-shadow: 0 0 0 0 var(--accent-clair); }
+    50% { box-shadow: 0 0 0 8px var(--accent-tres-clair); }
+}
+
+.etape-date {
+    margin: 0 0 10px;
+    color: var(--texte-doux);
+    font-weight: bold;
+    transition: color var(--transition);
+}
+
+.etape:hover .etape-date {
+    color: var(--texte);
+}
+
+.etape-date-detail {
+    font-weight: normal;
+}
+
+.en-cours {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background-color: var(--accent);
+    color: var(--texte);
+    font-size: 0.75em;
+    text-transform: uppercase;
+}
+
+/* les cartes apparaissent l'une après l'autre */
+.etape:nth-child(1) .card { animation-delay: 0ms; }
+.etape:nth-child(2) .card { animation-delay: 150ms; }
+.etape:nth-child(3) .card { animation-delay: 300ms; }
+
+/* en-tête de carte : pastille + titre + lieu */
+.etape-entete {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.etape-icone {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: var(--accent-tres-clair);
+    font-size: 1.6em;
+    transition: transform var(--transition);
+}
+
+.card:hover .etape-icone {
+    transform: rotate(-8deg) scale(1.08);
+}
+
+.etape-entete h2 {
+    margin: 0;
+}
+
+.etape-lieu {
+    margin: 2px 0 0;
+    color: var(--accent-fonce);
+    font-weight: bold;
+}
+
+/* "En savoir plus" : se déplie au clic (HTML seul, sans JavaScript) */
+.frise details {
+    margin: 10px 0;
+    border-top: 1px solid var(--accent-tres-clair);
+    padding-top: 8px;
+}
+
+.frise summary {
+    cursor: pointer;
+    list-style: none;
+    color: var(--accent-fonce);
+    font-weight: bold;
+}
+
+.frise summary::-webkit-details-marker {
+    display: none;
+}
+
+.frise summary::after {
+    content: "+";
+    display: inline-block;
+    margin-left: 8px;
+    transition: transform var(--transition);
+}
+
+.frise details[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.frise summary:hover {
+    text-decoration: underline;
+}
+
+.frise summary:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* le projet futur mis en avant */
+.etape-projet {
+    padding: 10px 12px;
+    border-left: 4px solid var(--accent);
+    border-radius: 0 var(--arrondi) var(--arrondi) 0;
+    background-color: var(--accent-tres-clair);
+}
+
+/* "Ce que j'en retire" + compétences */
+.etape-acquis {
+    margin: 14px 0 0;
+    font-size: 0.85em;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge-acquis {
+    background-color: transparent;
+    border: 1px solid var(--accent-clair);
+}
+
+/* téléphone : pastille et titres plus petits pour garder de la place au texte */
+@media (max-width: 600px) {
+    .chiffre strong {
+        font-size: 1.25em;
+    }
+
+    .etape-entete {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .etape-icone {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2em;
+    }
+
+    .etape-entete h2 {
+        font-size: 1.25em;
+    }
+}
+
+/* écran large : dates à gauche, cartes à droite */
+@media (min-width: 900px) {
+    .frise {
+        padding-left: 0;
+    }
+
+    .frise::before {
+        left: calc(var(--frise-date) + var(--frise-ecart) / 2 - 1.5px);
+    }
+
+    .etape {
+        display: grid;
+        grid-template-columns: var(--frise-date) 1fr;
+        column-gap: var(--frise-ecart);
+        align-items: start;
+    }
+
+    .etape::before {
+        top: 24px;
+        left: calc(var(--frise-date) + var(--frise-ecart) / 2 - 10px);
+    }
+
+    .etape-date {
+        margin: 0;
+        padding-top: 22px;
+        text-align: right;
+    }
+
+    .etape-date-detail,
+    .en-cours {
+        display: block;
+        width: max-content;
+        margin: 4px 0 0 auto;
+    }
+}
+
 /* ----- Page Veille technologique ----- */
 
 /* ----- Page Contact ----- */
