@@ -1246,6 +1246,7 @@ button:hover,
 .etape:nth-child(1) .card { animation-delay: 0ms; }
 .etape:nth-child(2) .card { animation-delay: 150ms; }
 .etape:nth-child(3) .card { animation-delay: 300ms; }
+.etape:nth-child(n+4) .card { animation-delay: 450ms; }
 
 /* en-tête de carte : pastille + titre + lieu */
 .etape-entete {
