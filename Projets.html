@@ -27,51 +27,118 @@
 
 <main>
   <h1>Mes Projets</h1>
+
   <div class="cards-grid">
-    <section class="card">
-      <h2>Mon Portfolio</h2>
-      <p>Mon portfolio est mon <strong>premier projet conséquent</strong> en <strong>HTML</strong> et <strong>CSS</strong>. Il m'a permis d'apprendre les fondamentaux de ces langages et de structurer un site complet autour de mon profil.</p>
-      <p>J'ai réalisé ce projet à partir de ma première année de <strong>BTS SIO</strong>. Il regroupe toutes les informations essentielles sur moi et mes activités.</p>
-    </section>
-
-    <section class="card">
-      <h2>Contenu du site</h2>
-      <ul>
-        <li>Une page sur moi, mes études et mes passions.</li>
-        <li>Une page avec mon Curriculum Vitae.</li>
-        <li>Une page avec toutes mes certifications.</li>
-        <li>Une page avec mes projets.</li>
-        <li>Une page sur ma veille technologique.</li>
-        <li>Une page sur mes expériences professionnelles.</li>
-        <li>Une page menant à mon compte GitHub.</li>
-        <li>Une page de contact.</li>
+    <section class="card card-large" id="projet-reseau">
+      <h2>Infrastructure réseau segmentée en VLAN</h2>
+      <ul class="badges">
+        <li class="badge">Projet réalisé en cours</li>
+        <li class="badge">Cisco IOS</li>
+        <li class="badge">IPv4</li>
+        <li class="badge">DHCP</li>
+        <li class="badge">802.1Q (trunking)</li>
+        <li class="badge">Cisco Packet Tracer</li>
       </ul>
-    </section>
-
-    <section class="card">
-      <h2>Projet réalisé en cours</h2>
       <p>Conception et déploiement d'une <strong>infrastructure réseau segmentée</strong> pour un environnement scolaire/administratif. Le projet vise à isoler les services par VLAN, garantir la continuité du service réseau et fournir une allocation d'adresses dynamique.</p>
 
-      <p><strong>Objectifs :</strong> sécuriser et segmenter le trafic entre services, fournir des services IP (DHCP, routage interne), dimensionner l'adressage pour ~200 postes et produire une documentation opérationnelle.</p>
+      <ul class="chiffres-cles">
+        <li><strong>1</strong> routeur</li>
+        <li><strong>5</strong> switches</li>
+        <li><strong>4</strong> serveurs</li>
+        <li><strong>8</strong> VLANs</li>
+        <li><strong>~200</strong> postes</li>
+      </ul>
 
-      <p><strong>Architecture & approche :</strong> topologie simulée avec <strong>1 routeur</strong>, <strong>5 switches</strong> et <strong>4 serveurs</strong>. Mise en place de <strong>8 VLANs</strong> (Direction, Examens, DRH, Emploi, Médecine, Assurance, Informatique, Serveurs). Plan d'adressage principal : <code>192.168.12.0/24</code> subdivisé en sous-réseaux selon les besoins. Mise en œuvre du routage inter-VLAN, et trunks 802.1Q entre les commutateurs.</p>
+      <details class="projet-details" open>
+        <summary>Objectifs</summary>
+        <p>Sécuriser et segmenter le trafic entre services, fournir des services IP (DHCP, routage interne), dimensionner l'adressage pour ~200 postes et produire une documentation opérationnelle.</p>
+      </details>
 
-      <p><strong>Mon rôle :</strong> conception du plan d'adressage, configuration des équipements Cisco, création des pools DHCP, tests de connectivité et performances dans Cisco Packet Tracer, et rédaction de la documentation technique et des rapports de mise en œuvre.</p>
+      <details class="projet-details">
+        <summary>Architecture &amp; approche</summary>
+        <p>Topologie simulée avec <strong>1 routeur</strong>, <strong>5 switches</strong> et <strong>4 serveurs</strong>. Mise en place de <strong>8 VLANs</strong> :</p>
+        <ul class="badges">
+          <li class="badge">Direction</li>
+          <li class="badge">Examens</li>
+          <li class="badge">DRH</li>
+          <li class="badge">Emploi</li>
+          <li class="badge">Médecine</li>
+          <li class="badge">Assurance</li>
+          <li class="badge">Informatique</li>
+          <li class="badge">Serveurs</li>
+        </ul>
+        <p>Plan d'adressage principal : <code>192.168.12.0/24</code> subdivisé en sous-réseaux selon les besoins. Mise en œuvre du routage inter-VLAN, et trunks 802.1Q entre les commutateurs.</p>
+      </details>
 
-      <p><strong>Résultats :</strong> infrastructure fonctionnelle validée par des tests (ping, routage, isolation inter-VLAN), production des configurations CLI, et rapport final. Le système permet une segmentation efficace du trafic et une gestion centralisée des adresses IP.</p>
+      <details class="projet-details">
+        <summary>Mon rôle</summary>
+        <p>Conception du plan d'adressage, configuration des équipements Cisco, création des pools DHCP, tests de connectivité et performances dans Cisco Packet Tracer, et rédaction de la documentation technique et des rapports de mise en œuvre.</p>
+      </details>
 
-      <p><strong>Technologies & outils :</strong> Cisco IOS, IPv4, DHCP, 802.1Q (trunking), Cisco Packet Tracer.</p>
+      <details class="projet-details">
+        <summary>Résultats</summary>
+        <p>Infrastructure fonctionnelle validée par des tests (ping, routage, isolation inter-VLAN), production des configurations CLI, et rapport final. Le système permet une segmentation efficace du trafic et une gestion centralisée des adresses IP.</p>
+      </details>
     </section>
-    <section class="card">
+
+    <section class="card card-large" id="projet-portfolio">
+      <div class="projet-colonnes">
+        <div>
+          <img class="card-image" src="Illustrations/Illustration Portfolio.png" title="Capture d'écran de mon portfolio" alt="Capture d'écran de mon portfolio, page Mes Certifications">
+          <h2>Mon Portfolio</h2>
+          <ul class="badges">
+            <li class="badge">HTML</li>
+            <li class="badge">CSS</li>
+            <li class="badge">GitHub</li>
+          </ul>
+          <p>Mon portfolio est mon <strong>premier projet conséquent</strong> en <strong>HTML</strong> et <strong>CSS</strong>. Il m'a permis d'apprendre les fondamentaux de ces langages et de structurer un site complet autour de mon profil.</p>
+          <p>J'ai réalisé ce projet à partir de ma première année de <strong>BTS SIO</strong>. Il regroupe toutes les informations essentielles sur moi et mes activités.</p>
+          <div class="card-actions">
+            <a class="bouton" href="https://github.com/Bouvot-marc/Portfolio-2.0" target="_blank">Voir le code sur GitHub</a>
+          </div>
+        </div>
+
+        <div>
+          <h3>Contenu du site</h3>
+          <ul class="liste-pages">
+            <li><a href="index.html">Une page sur moi, mes études et mes passions.</a></li>
+            <li><a href="CV.html">Une page avec mon Curriculum Vitae.</a></li>
+            <li><a href="Certifications.html">Une page avec toutes mes certifications.</a></li>
+            <li><a href="Projets.html">Une page avec mes projets.</a></li>
+            <li><a href="Veille technologique.html">Une page sur ma veille technologique.</a></li>
+            <li><a href="Experience professionnelles.html">Une page sur mes expériences professionnelles.</a></li>
+            <li><a href="https://github.com/Bouvot-marc" target="_blank">Une page menant à mon compte GitHub.</a></li>
+            <li><a href="Contact.html">Une page de contact.</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card card-large" id="competences">
       <h2>Compétences</h2>
       <p>Compétences techniques développées lors de mes projets et formations :</p>
-      <ul>
-        <li><strong>Réseau :</strong> Configuration d'équipements Cisco, création et gestion de VLANs, trunks 802.1Q, routage inter-VLAN, mise en place de pools DHCP, et rédaction de plans d'adressage (CIDR).</li>
-        <li><strong>Administration Système :</strong> administration de serveurs (déploiement basiques)</li>
-        <li><strong>Outils & Simulation :</strong> Cisco Packet Tracer pour la validation des topologies, rédaction de documentation technique et rapports.</li>
-        <li><strong>Sécurité & Bonnes pratiques :</strong> Segmentation du réseau, contrôle d'accès (ACLs basiques), isolement des services via VLAN.</li>
-        <li><strong>Compétences transverses :</strong> Rédaction de documentation opérationnelle, planification d'architecture et gestion de projet (méthodologie, livrables, validation).</li>
-      </ul>
+      <div class="competences-grid">
+        <div class="competence">
+          <h3>Réseau</h3>
+          <p>Configuration d'équipements Cisco, création et gestion de VLANs, trunks 802.1Q, routage inter-VLAN, mise en place de pools DHCP, et rédaction de plans d'adressage (CIDR).</p>
+        </div>
+        <div class="competence">
+          <h3>Administration Système</h3>
+          <p>Administration de serveurs (déploiement basiques).</p>
+        </div>
+        <div class="competence">
+          <h3>Outils &amp; Simulation</h3>
+          <p>Cisco Packet Tracer pour la validation des topologies, rédaction de documentation technique et rapports.</p>
+        </div>
+        <div class="competence">
+          <h3>Sécurité &amp; Bonnes pratiques</h3>
+          <p>Segmentation du réseau, contrôle d'accès (ACLs basiques), isolement des services via VLAN.</p>
+        </div>
+        <div class="competence">
+          <h3>Compétences transverses</h3>
+          <p>Rédaction de documentation opérationnelle, planification d'architecture et gestion de projet (méthodologie, livrables, validation).</p>
+        </div>
+      </div>
     </section>
   </div>
 </main>

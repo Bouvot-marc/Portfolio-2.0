@@ -629,6 +629,172 @@ button:hover,
 }
 
 /* ----- Page Projets ----- */
+/* chiffres clés du projet réseau (petites tuiles) */
+.chiffres-cles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 10px;
+    list-style: none;
+    margin: 16px 0;
+    padding: 0;
+}
+
+.chiffres-cles li {
+    padding: 12px 8px;
+    border-radius: var(--arrondi);
+    background-color: var(--accent-tres-clair);
+    text-align: center;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.chiffres-cles li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 16px var(--accent-clair);
+}
+
+.chiffres-cles strong {
+    display: block;
+    font-size: 1.8em;
+    color: var(--accent-fonce);
+}
+
+/* blocs qui s'ouvrent au clic (balise HTML <details>, sans JavaScript) */
+.projet-details {
+    margin: 8px 0;
+    border: 1px solid var(--accent-clair);
+    border-radius: var(--arrondi);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.projet-details:hover,
+.projet-details[open] {
+    border-color: var(--accent);
+    box-shadow: 0 0 12px var(--accent-tres-clair);
+}
+
+.projet-details summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;           /* enlève la petite flèche par défaut */
+    border-radius: var(--arrondi);
+    transition: background-color var(--transition);
+}
+
+.projet-details summary::-webkit-details-marker {
+    display: none;              /* même chose pour Chrome et Safari */
+}
+
+.projet-details summary:hover {
+    background-color: var(--accent-tres-clair);
+}
+
+/* le "+" devient une croix quand le bloc est ouvert */
+.projet-details summary::after {
+    content: "+";
+    font-size: 1.4em;
+    color: var(--accent-fonce);
+    transition: transform var(--transition);
+}
+
+.projet-details[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.projet-details > :not(summary) {
+    margin: 0;
+    padding: 0 14px 12px;
+}
+
+/* liste des pages du site : chaque ligne est un lien */
+.liste-pages {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.liste-pages a {
+    display: block;
+    padding: 8px 10px;
+    border-radius: var(--arrondi);
+    color: var(--texte-carte);
+    transition: background-color var(--transition), transform var(--transition);
+}
+
+.liste-pages a::before {
+    content: "→ ";
+    color: var(--accent-fonce);
+}
+
+.liste-pages a:hover {
+    text-decoration: none;
+    background-color: var(--accent-tres-clair);
+    transform: translateX(4px);
+}
+
+/* carte Portfolio : 2 colonnes sur ordinateur (projet à gauche, pages du site à droite) */
+.projet-colonnes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.projet-colonnes h3 {
+    margin-top: 0;
+}
+
+@media (min-width: 900px) {
+    .projet-colonnes {
+        grid-template-columns: 3fr 2fr;
+    }
+}
+
+/* compétences : une petite tuile par domaine */
+.competences-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+/* sur ordinateur : 3 tuiles sur la 1re ligne, 2 plus larges sur la 2e */
+@media (min-width: 900px) {
+    .competences-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .competence {
+        grid-column: span 2;
+    }
+
+    .competence:nth-child(n+4) {
+        grid-column: span 3;
+    }
+}
+
+.competence {
+    padding: 12px 14px;
+    border-left: 4px solid var(--accent);
+    border-radius: var(--arrondi);
+    background-color: var(--accent-tres-clair);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.competence:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 16px var(--accent-clair);
+}
+
+.competence h3 {
+    margin: 0 0 6px;
+    color: var(--accent-fonce);
+}
+
+.competence p {
+    margin: 0;
+}
 
 /* ----- Page Expériences professionnelles ----- */
 
