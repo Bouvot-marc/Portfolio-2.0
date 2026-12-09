@@ -501,7 +501,246 @@ button:hover,
 }
 
 /* ----- Page CV ----- */
-/* (utilise .cv-iframe, section 9) */
+/* Toutes les classes commencent par "cv-" pour ne pas gêner les autres pages */
+
+/* bandeau du haut : photo à gauche, texte à droite */
+.cv-hero {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: center;
+}
+
+.cv-photo {
+    display: block;
+    width: 170px;
+    height: 170px;
+    margin: 0 auto;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--accent);
+    box-shadow: var(--lueur-bleue-douce);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.cv-photo:hover {
+    transform: scale(1.04);
+    box-shadow: var(--lueur-bleue);
+}
+
+.cv-hero .badge {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: var(--texte);
+}
+
+.cv-hero .bouton {
+    margin: 4px 6px 4px 0;
+}
+
+/* sur téléphone : photo au-dessus, tout centré */
+@media (max-width: 700px) {
+    .cv-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .cv-hero h1::after,
+    .cv-hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .cv-hero .badges {
+        justify-content: center;
+    }
+}
+
+/* carte Coordonnées : petites tuiles avec une icône */
+.cv-coordonnees {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.cv-coordonnees li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 12px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: var(--arrondi);
+    background-color: var(--accent-tres-clair);
+    transition: transform var(--transition), border-color var(--transition);
+}
+
+.cv-coordonnees li:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+}
+
+.cv-icone {
+    font-size: 1.4em;
+}
+
+.cv-coordonnees small {
+    display: block;
+    color: var(--accent-fonce);
+    font-weight: bold;
+}
+
+/* frise chronologique (expérience, formation) */
+.cv-frise {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0 0 0 22px;
+    border-left: 3px solid var(--accent-clair);
+}
+
+.cv-frise li {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.cv-frise li:last-child {
+    margin-bottom: 0;
+}
+
+/* point bleu sur la ligne */
+.cv-frise li::before {
+    content: "";
+    position: absolute;
+    left: -31px;
+    top: 4px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    border: 3px solid var(--carte);
+    box-shadow: 0 0 0 2px var(--accent-clair);
+    transition: transform var(--transition);
+}
+
+.cv-frise li:hover::before {
+    transform: scale(1.3);
+}
+
+.cv-frise h3 {
+    margin: 4px 0 2px;
+    font-size: 1.05em;
+}
+
+.cv-frise p {
+    margin: 4px 0;
+}
+
+.cv-lieu {
+    color: var(--accent-fonce);
+    font-weight: bold;
+}
+
+/* petits titres dans la carte Compétences */
+.cv-sous-titre {
+    margin: 12px 0 0;
+    font-size: 1em;
+}
+
+/* lignes des certificats (image + texte) */
+.cv-certif {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.cv-certif img {
+    width: 110px;
+    height: 66px;
+    object-fit: contain;            /* image entière, sans la couper */
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    flex-shrink: 0;
+}
+
+.cv-certif h3 {
+    margin: 0 0 2px;
+    font-size: 1.05em;
+}
+
+.cv-certif p {
+    margin: 0;
+}
+
+/* barres de niveau des langues */
+.cv-langue {
+    margin-bottom: 14px;
+}
+
+.cv-langue p {
+    margin: 0 0 6px;
+}
+
+.cv-niveau {
+    height: 10px;
+    border-radius: 999px;
+    background-color: var(--accent-tres-clair);
+    overflow: hidden;
+}
+
+.cv-niveau span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background-color: var(--accent);
+    animation: cv-remplissage 1200ms ease backwards 300ms;   /* la barre se remplit à l'ouverture */
+}
+
+.cv-niveau-maternelle span {
+    width: 100%;
+}
+
+.cv-niveau-intermediaire span {
+    width: 55%;
+}
+
+@keyframes cv-remplissage {
+    from {
+        width: 0;
+    }
+}
+
+/* CV en PDF, repliable (balise details, sans JavaScript) */
+.cv-pdf summary {
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.2em;
+    list-style: none;
+}
+
+.cv-pdf summary::-webkit-details-marker {
+    display: none;
+}
+
+.cv-pdf summary::before {
+    content: "▸";
+    display: inline-block;
+    margin-right: 8px;
+    color: var(--accent);
+    transition: transform var(--transition);
+}
+
+.cv-pdf[open] summary::before {
+    transform: rotate(90deg);
+}
+
+.cv-pdf summary:hover {
+    color: var(--accent-fonce);
+}
+
+.cv-pdf iframe {
+    height: 80vh;
+}
 
 /* ----- Page Certifications ----- */
 
