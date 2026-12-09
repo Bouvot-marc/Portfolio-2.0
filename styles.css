@@ -617,6 +617,12 @@ footer {
     color: var(--texte-carte);
 }
 
+/* texte très long sans espace (adresse mail, lien) : il revient à la ligne au lieu de dépasser de la carte
+   (dans le HTML, <wbr> après le @ indique le meilleur endroit pour couper) */
+.card a:not(.bouton) {
+    overflow-wrap: anywhere;
+}
+
 /* carte qui prend toute la largeur de la grille */
 .card-large {
     grid-column: 1 / -1;
