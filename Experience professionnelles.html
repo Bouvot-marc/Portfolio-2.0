@@ -20,7 +20,7 @@
     <!-- icône de l'onglet -->
     <link rel="icon" type="image/png" sizes="32x32" href="partage/favicon-32.png">
     <link rel="apple-touch-icon" href="partage/apple-touch-icon.png">
-    <link rel="stylesheet" href="styles.css?v=20261209h">
+    <link rel="stylesheet" href="styles.css?v=20261209i">
     <script src="script.js?v=20261209h"></script>
 </head>
 
@@ -53,12 +53,6 @@
 <main>
   <h1>Mes Expériences Professionnelles</h1>
 
-  <!-- Chiffres clés (tous tirés du texte de la page) -->
-  <ul class="chiffres">
-    <li class="chiffre"><strong>2026 – 2027</strong> <span>en alternance au SDIS 25</span></li>
-    <li class="chiffre"><strong>2 ans</strong> <span>de mandat au Conseil Départemental</span></li>
-  </ul>
-
   <!-- Frise chronologique : de la plus récente à la plus ancienne -->
   <ol class="frise">
 
@@ -76,13 +70,16 @@
         <ul class="badges">
           <li class="badge">BTS SIO 2e année</li>
           <li class="badge">Option SISR</li>
-          <li class="badge">Cisco</li>
-          <li class="badge">Python</li>
-          <li class="badge">SSH</li>
-          <li class="badge">GLPI</li>
-          <li class="badge">draw.io</li>
         </ul>
         <p>Du <strong>1er septembre 2026 au 31 août 2027</strong>, je suis en <strong>alternance au SDIS 25</strong> pour ma deuxième année de BTS SIO, au <strong>service informatique et réseau</strong>, dans le bureau Réseau Télécom. Je suis environ <strong>2 semaines en cours puis 2 semaines en entreprise</strong> (19 semaines de cours sur l'année), et à temps plein au SDIS après les épreuves du BTS, fin mai 2027. Je travaille surtout sur le <strong>réseau</strong> : les switchs, leur configuration et leur documentation.</p>
+        <p class="etape-acquis">Outils utilisés</p>
+        <ul class="outils">
+          <li class="outil"><img src="Logos/cisco.svg" alt="" width="22" height="22"> Cisco</li>
+          <li class="outil"><img src="Logos/python.svg" alt="" width="22" height="22"> Python</li>
+          <li class="outil"><img src="Logos/terminal.svg" alt="" width="22" height="22"> SSH</li>
+          <li class="outil"><img src="Logos/ticket.svg" alt="" width="22" height="22"> GLPI</li>
+          <li class="outil"><img src="Logos/drawio.svg" alt="" width="22" height="22"> draw.io</li>
+        </ul>
         <details>
           <summary>Mes missions</summary>
           <ul>
@@ -92,6 +89,12 @@
             <li><strong>Support</strong> : traitement de tickets dans GLPI et téléphonie.</li>
           </ul>
         </details>
+        <p class="etape-acquis">Compétences BTS SIO</p>
+        <ul class="badges">
+          <li class="badge badge-bts">Gérer le patrimoine informatique</li>
+          <li class="badge badge-bts">Répondre aux incidents et aux demandes d'assistance et d'évolution</li>
+          <li class="badge badge-bts">Mettre à disposition des utilisateurs un service informatique</li>
+        </ul>
         <p class="etape-acquis">Ce que j'en retire</p>
         <ul class="badges">
           <li class="badge badge-acquis">Autonomie</li>
@@ -120,16 +123,25 @@
         <ul class="badges">
           <li class="badge">BTS SIO 1re année</li>
           <li class="badge">Service informatique</li>
-          <li class="badge">Hyper-V</li>
-          <li class="badge">Windows Server 2019</li>
-          <li class="badge">Windows 11</li>
         </ul>
         <p>Dans le cadre de ma <strong>première année de BTS SIO</strong>, j'ai effectué un stage au <strong>Centre Hospitalier de Novillars</strong> afin de mettre en pratique mes connaissances et de découvrir le fonctionnement d'un service informatique.</p>
+        <p class="etape-acquis">Outils utilisés</p>
+        <ul class="outils">
+          <li class="outil"><img src="Logos/hyper-v.svg" alt="" width="22" height="22"> Hyper-V</li>
+          <li class="outil"><img src="Logos/windows-server.svg" alt="" width="22" height="22"> Windows Server 2019</li>
+          <li class="outil"><img src="Logos/windows-11.svg" alt="" width="22" height="22"> Windows 11</li>
+        </ul>
         <details>
           <summary>En savoir plus</summary>
           <p>Cette expérience m'a permis de mieux comprendre les exigences du métier, de mobiliser mes compétences informatiques et de découvrir l'organisation du travail au sein d'un établissement hospitalier.</p>
           <p>Cette première immersion a renforcé mon autonomie, mon sens de l'organisation et ma capacité à m'adapter.</p>
         </details>
+        <p class="etape-acquis">Compétences BTS SIO</p>
+        <ul class="badges">
+          <li class="badge badge-bts">Mettre à disposition des utilisateurs un service informatique</li>
+          <li class="badge badge-bts">Répondre aux incidents et aux demandes d'assistance et d'évolution</li>
+          <li class="badge badge-bts">Gérer le patrimoine informatique</li>
+        </ul>
         <p class="etape-acquis">Ce que j'en retire</p>
         <ul class="badges">
           <li class="badge badge-acquis">Autonomie</li>
@@ -208,6 +220,45 @@
     </li>
 
   </ol>
+
+  <!-- Ce que j'ai appris : 3 phrases par expérience -->
+  <section class="card appris">
+    <h2>Ce que j'ai appris</h2>
+    <div class="appris-grille">
+      <div class="appris-bloc">
+        <h3><span aria-hidden="true">🌐</span> Alternance au SDIS 25</h3>
+        <ul>
+          <li>Configurer, remplacer et mettre à jour des switchs Cisco.</li>
+          <li>Automatiser des modifications sur les switchs avec des scripts Python.</li>
+          <li>Documenter un réseau : schéma de câblage et documentation de mise à jour.</li>
+        </ul>
+      </div>
+      <div class="appris-bloc">
+        <h3><span aria-hidden="true">🏥</span> Stage au CH de Novillars</h3>
+        <ul>
+          <li>Comprendre le fonctionnement d'un service informatique à l'hôpital.</li>
+          <li>Mettre en place un serveur Hyper-V en équipe, sous Windows Server 2019.</li>
+          <li>Découvrir le support utilisateur de niveau 1.</li>
+        </ul>
+      </div>
+      <div class="appris-bloc">
+        <h3><span aria-hidden="true">🚒</span> Sapeur-pompier volontaire</h3>
+        <ul>
+          <li>Travailler en équipe.</li>
+          <li>Gérer mon stress.</li>
+          <li>Prendre des décisions rapides en situation d'urgence.</li>
+        </ul>
+      </div>
+      <div class="appris-bloc">
+        <h3><span aria-hidden="true">🏛️</span> Conseiller Départemental Junior</h3>
+        <ul>
+          <li>Représenter les élèves de mon collège au Conseil Départemental.</li>
+          <li>Réaliser un podcast en équipe avec Radio Campus Besançon.</li>
+          <li>Communiquer, m'organiser et renforcer mon engagement civique.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>

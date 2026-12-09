@@ -1660,41 +1660,6 @@ body {
 
 /* ----- Page Expériences professionnelles ----- */
 
-/* Chiffres clés en haut de page */
-.chiffres {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));   /* 1 colonne sur téléphone, 3 sur PC */
-    gap: 12px;
-    list-style: none;
-    margin: 20px var(--marge-page);
-    padding: 0;
-}
-
-.chiffre {
-    padding: 14px 16px;
-    border: 1px solid var(--accent-clair);
-    border-left: 4px solid var(--accent);
-    border-radius: var(--arrondi);
-    background-color: var(--accent-tres-clair);
-    transition: transform var(--transition), box-shadow var(--transition);
-}
-
-.chiffre:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--lueur-bleue-douce);
-}
-
-.chiffre strong {
-    display: block;
-    font-size: 1.6em;
-    color: var(--texte);
-}
-
-.chiffre span {
-    color: var(--texte-doux);
-    font-size: 0.9em;
-}
-
 /* Frise chronologique : une ligne bleue, un point par expérience */
 .frise {
     --frise-date: 170px;        /* largeur de la colonne des dates (écran large) */
@@ -1883,10 +1848,6 @@ body {
 
 /* téléphone : pastille et titres plus petits pour garder de la place au texte */
 @media (max-width: 600px) {
-    .chiffre strong {
-        font-size: 1.25em;
-    }
-
     .etape-entete {
         align-items: flex-start;
         gap: 10px;
@@ -1937,6 +1898,124 @@ body {
         width: max-content;
         margin: 4px 0 0 auto;
     }
+}
+
+/* Outils utilisés : petit logo + nom dans une pastille */
+.outils {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 8px 0 14px;
+    padding: 0;
+}
+
+.outil {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px 5px 8px;
+    border: 1px solid var(--accent-clair);
+    border-radius: 999px;
+    background-color: var(--carte);
+    color: var(--texte-carte);
+    font-size: 0.85em;
+    font-weight: bold;
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.outil:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 4px 14px var(--accent-clair);
+}
+
+/* le logo garde sa forme (pas d'arrondi ni d'effet des images de carte) */
+.card .outil img {
+    display: block;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    border-radius: 0;
+}
+
+.card .outil img:hover {
+    transform: none;
+    box-shadow: none;
+    filter: none;
+}
+
+/* Compétences BTS SIO : étiquettes pleines, pour les distinguer des autres */
+.badge-bts {
+    background-color: var(--accent-fonce);
+    color: var(--carte);
+}
+
+/* téléphone : les longues compétences passent sur 2 lignes, coins moins ronds */
+@media (max-width: 600px) {
+    .badge-bts {
+        border-radius: var(--arrondi);
+    }
+}
+
+/* Carte « Ce que j'ai appris » : un bloc par expérience, 3 phrases chacun */
+.appris {
+    margin: 8px var(--marge-page) 28px;
+}
+
+.appris h2 {
+    margin-bottom: 14px;
+}
+
+.appris-grille {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+@media (min-width: 900px) {
+    .appris-grille {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.appris-bloc {
+    padding: 12px 16px;
+    border-left: 4px solid var(--accent);
+    border-radius: 0 var(--arrondi) var(--arrondi) 0;
+    background-color: var(--accent-tres-clair);
+    transition: transform var(--transition);
+}
+
+.appris-bloc:hover {
+    transform: translateX(4px);
+}
+
+.appris-bloc h3 {
+    margin: 0 0 8px;
+    font-size: 1.05em;
+    color: var(--texte-carte);
+}
+
+.appris-bloc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.appris-bloc li {
+    position: relative;
+    margin: 6px 0;
+    padding-left: 24px;
+}
+
+/* coche bleue devant chaque phrase */
+.appris-bloc li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--accent-fonce);
+    font-weight: bold;
 }
 
 /* ----- Page Veille technologique ----- */
