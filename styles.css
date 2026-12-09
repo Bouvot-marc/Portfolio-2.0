@@ -1035,6 +1035,78 @@ button:hover,
     margin: 0;
 }
 
+/* projet Novalys-13 : les étapes de l'infrastructure, numérotées automatiquement */
+.projet-etapes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    list-style: none;
+    margin: 16px 0;
+    padding: 0;
+    counter-reset: etape;
+}
+
+@media (min-width: 600px) {
+    .projet-etapes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 900px) {
+    .projet-etapes {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.projet-etapes li {
+    position: relative;
+    padding: 14px 14px 14px 58px;
+    border-radius: var(--arrondi);
+    background-color: var(--accent-tres-clair);
+    counter-increment: etape;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.projet-etapes li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 16px var(--accent-clair);
+}
+
+/* numéro de l'étape dans une pastille bleue */
+.projet-etapes li::before {
+    content: counter(etape);
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--accent);
+    color: var(--texte);
+    font-weight: bold;
+}
+
+.projet-etapes h3 {
+    margin: 4px 0 6px;
+    color: var(--accent-fonce);
+}
+
+.projet-etapes p {
+    margin: 0;
+}
+
+/* phrase "En cours" sous les étapes */
+.projet-en-cours {
+    margin: 0;
+    padding: 10px 14px;
+    border-left: 4px solid var(--accent);
+    border-radius: var(--arrondi);
+    background-color: var(--accent-tres-clair);
+}
+
 /* ----- Page Expériences professionnelles ----- */
 
 /* Chiffres clés en haut de page */
