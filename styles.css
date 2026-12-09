@@ -1,220 +1,638 @@
-nav ul {
-    list-style : none;
-    margin : 0;
-    padding : 0;
-    display : flex;
+/* =========================================================
+   styles.css — Portfolio Marc BOUVOT
+   Charte commune v1, validée par Marc le 09/12/2026.
+   - Compatible avec le HTML actuel (mêmes noms de classes).
+   - HTML + CSS uniquement, aucun JavaScript.
+   ========================================================= */
+
+
+/* ---------- 1. Variables de la charte ---------- */
+:root {
+    /* Couleurs */
+    --fond: #000000;            /* fond des pages, en-tête, pied de page */
+    --texte: #ffffff;           /* texte sur fond noir */
+    --texte-doux: #c8c8c8;      /* texte secondaire sur fond noir */
+    --carte: #ffffff;           /* fond des cartes */
+    --texte-carte: #111111;     /* texte dans les cartes */
+    --accent: #4878fd;          /* bleu : liens, survol du menu, boutons */
+    --accent-fonce: #2b59d9;    /* bleu lisible sur fond blanc (badges) */
+    --accent-clair: rgba(72, 120, 253, 0.45);
+    --accent-tres-clair: rgba(72, 120, 253, 0.12);
+
+    /* Police */
+    --police: Arial, Helvetica, sans-serif;
+
+    /* Formes et espaces */
+    --arrondi: 10px;
+    --arrondi-carte: 12px;
+    --espace: 16px;
+    --marge-page: 10%;          /* marge gauche/droite du contenu */
+
+    /* Ombres et lueurs */
+    --ombre-carte: 0 6px 20px rgba(0, 0, 0, 0.25);
+    --lueur-blanche: 4px 4px 25px #ffffff;
+    --lueur-bleue: 0 0 0 2px rgba(72, 120, 253, 0.35), 0 0 24px rgba(72, 120, 253, 0.45), 14px 16px 42px rgba(72, 120, 253, 0.50), 10px 12px 28px rgba(0, 0, 0, 0.35);
+    --lueur-bleue-douce: 14px 16px 42px rgba(72, 120, 253, 0.42), 10px 12px 28px rgba(0, 0, 0, 0.30);
+
+    /* Animations */
+    --transition: 200ms ease;
+    --transition-menu: 500ms ease;
 }
 
-nav ul li {
-    margin : 0;
+@media (min-width: 900px) {
+    :root {
+        --marge-page: 8%;
+    }
 }
 
-nav ul li a {
-    color : white;
-    padding : 15px 20px;
-    display : block;
-    text-decoration : none;
-    border-radius: 10px;
-}
 
-nav ul li a:hover {
-    background-color : #4878fd;
-    color : white;
-    box-shadow: 4px 4px 25px white;
-    border-radius: 10px;
-    transform: scale(1.05);
-    transition-duration: 500ms;
+/* ---------- 2. Base (toutes les pages) ---------- */
+html {
+    scroll-behavior: smooth;    /* défilement doux pour le bouton "haut de page" */
 }
-
 
 body {
-    font-family : Arial, sans-serif;
-    background-color : rgb(0, 0, 0);
-    color : white;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;     /* pousse le pied de page en bas */
+    font-family: var(--police);
+    line-height: 1.5;
+    color: var(--texte);
+    background-color: var(--fond);
+    /* léger halo bleu en haut de page, le fond reste noir */
+    background-image: radial-gradient(ellipse at top, rgba(72, 120, 253, 0.18), transparent 60%);
+    background-repeat: no-repeat;
+    background-size: 100% 700px;
 }
 
-header {
-    background-color : black;
-}
-
-footer {
-    background-color : black;
-    color : white;
-    text-align : center;
-    position : fixed;
-}
-
-.sur_cette_page {
-    background-color: white;
-    color : black;
-    border-radius : 10px;
-}
-
-.sur_cette_page :hover{
-    background-color : white;
-    color : black;
-    border-radius : 10px;
-    box-shadow: 4px 4px 0px white;
-    transform: scale(1.05);
-    transition-duration: 500ms;
-}
-
-.sur_cette_page :visited{
-    background-color: white;
-    color : black;
-    border-radius : 10px;
-}
-
-footer {
-    color : white;
-    text-align : center;
+main {
+    flex: 1;
 }
 
 h1 {
-    color : white;
+    color: var(--texte);
+    margin: 28px var(--marge-page) 8px;   /* aligné avec les cartes */
 }
 
-iframe {
-    border: none;
-    border-radius: 10px;
-    margin-top: 100px;
-    margin-left: 10%;
-    margin-bottom: 100px;
-}
-
-iframe:hover {
-    box-shadow: 4px 4px 25px white;
+/* petit trait bleu sous le titre de chaque page */
+h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    margin-top: 10px;
+    border-radius: 2px;
+    background-color: var(--accent);
 }
 
 a {
-    color : #4878fd;
-    text-decoration : none;
+    color: var(--accent);
+    text-decoration: none;
 }
 
 a:hover {
-    color : #4878fd;
-    text-decoration : none;
-    box-shadow: 4px 4px 25px white;
-    border-radius: 10px;
-    transform: scale(1.05);
-    transition-duration: 500ms;
+    text-decoration: underline;
 }
 
+img {
+    max-width: 100%;
+    height: auto;               /* garde les proportions des photos */
+}
+
+/* contour visible quand on navigue au clavier (Tab) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+
+/* ---------- 3. En-tête et menu (commun) ---------- */
+header {
+    background-color: rgba(0, 0, 0, 0.92);
+    border-bottom: 1px solid rgba(72, 120, 253, 0.35);
+    padding: 8px;
+}
+
+/* sur ordinateur, le menu reste visible en haut quand on descend */
+@media (min-width: 900px) {
+    header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;            /* le menu passe à la ligne sur mobile */
+    justify-content: center;
+    gap: 2px;
+}
+
+nav ul li {
+    margin: 0;
+}
+
+nav ul li a {
+    display: block;
+    padding: 14px 14px;
+    color: var(--texte);
+    text-decoration: none;
+    border-radius: var(--arrondi);
+    transition: background-color var(--transition-menu), box-shadow var(--transition-menu), transform var(--transition-menu);
+}
+
+nav ul li a:hover {
+    background-color: var(--accent);
+    color: var(--texte);
+    text-decoration: none;
+    box-shadow: var(--lueur-blanche);
+    transform: scale(1.05);
+}
+
+/* onglet de la page en cours */
+nav ul li a.sur_cette_page {
+    background-color: var(--carte);
+    color: var(--texte-carte);
+}
+
+nav ul li a.sur_cette_page:hover {
+    background-color: var(--carte);
+    color: var(--texte-carte);
+    box-shadow: 4px 4px 0 var(--texte);
+}
+
+@media (max-width: 600px) {
+    nav ul li a {
+        padding: 10px 12px;
+    }
+}
+
+
+/* ---------- 4. Pied de page (commun) ---------- */
+footer {
+    background-color: var(--fond);
+    color: var(--texte-doux);
+    text-align: center;
+    padding: 16px 70px;         /* place pour le bouton retour en haut */
+    margin-top: 40px;
+    border-top: 1px solid rgba(72, 120, 253, 0.35);
+}
+
+/* bouton rond "retour en haut" (lien vers id="haut" posé sur le header) */
+.retour-haut {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 20;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--accent);
+    color: var(--texte);
+    font-size: 1.4em;
+    box-shadow: var(--ombre-carte);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.retour-haut:hover {
+    text-decoration: none;
+    transform: translateY(-3px);
+    box-shadow: var(--lueur-blanche);
+}
+
+
+/* ---------- 5. Bandeau d'introduction (haut de page, optionnel) ---------- */
+.hero {
+    margin: 28px var(--marge-page) 8px;
+    padding: 36px 32px;
+    border-radius: var(--arrondi-carte);
+    border: 1px solid rgba(72, 120, 253, 0.35);
+    background: linear-gradient(135deg, #10204f 0%, #000000 75%);
+    box-shadow: var(--lueur-bleue-douce);
+}
+
+.hero h1 {
+    margin: 0 0 12px;
+}
+
+.hero p {
+    color: var(--texte-doux);
+    max-width: 65ch;
+}
+
+.hero .bouton-secondaire {
+    color: var(--texte);        /* bouton contour lisible sur fond sombre */
+}
+
+
+/* ---------- 6. Grille de cartes (commun) ---------- */
 .cards-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 16px;
-    margin: 20px 10%;
+    gap: var(--espace);
+    margin: 20px var(--marge-page);
 }
 
 @media (min-width: 900px) {
     .cards-grid {
         grid-template-columns: repeat(2, 1fr);
-        margin: 20px 8%;
     }
 }
 
 .card {
-    background: white;
-    color: #111;
-    border: 1px solid rgba(0,0,0,0.08);
+    background: var(--carte);
+    color: var(--texte-carte);
+    border: 1px solid rgba(0, 0, 0, 0.08);
     padding: 18px;
-    border-radius: 12px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-    transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    border-radius: var(--arrondi-carte);
+    box-shadow: var(--ombre-carte);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    animation: apparition 500ms ease backwards;   /* les cartes apparaissent en glissant */
+}
+
+.card:nth-child(2) { animation-delay: 80ms; }
+.card:nth-child(3) { animation-delay: 160ms; }
+.card:nth-child(4) { animation-delay: 240ms; }
+.card:nth-child(n+5) { animation-delay: 320ms; }
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .card:hover {
     transform: translateY(-6px);
-    border-color: rgba(72, 120, 253, 0.9);
-    box-shadow: 0 0 0 2px rgba(72, 120, 253, 0.35), 0 0 24px rgba(72, 120, 253, 0.45), 14px 16px 42px rgba(72, 120, 253, 0.50), 10px 12px 28px rgba(0,0,0,0.35);
+    border-color: var(--accent);
+    box-shadow: var(--lueur-bleue);
 }
 
 .card h2 {
     margin-top: 0;
-    color: #111;
+    color: var(--texte-carte);
+}
+
+/* carte qui prend toute la largeur de la grille */
+.card-large {
+    grid-column: 1 / -1;
 }
 
 .card img,
 .card iframe {
-    transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+    border-radius: var(--arrondi);
+    transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
 }
 
 .card img:hover {
     transform: translateY(-2px) scale(1.005);
-    box-shadow: 8px 10px 20px rgba(72, 120, 253, 0.22), 6px 8px 16px rgba(0,0,0,0.20);
+    box-shadow: 8px 10px 20px rgba(72, 120, 253, 0.22), 6px 8px 16px rgba(0, 0, 0, 0.20);
     filter: saturate(1.02);
-}
-
-.card iframe:hover {
-    transform: translateY(-4px) scale(1.01);
-    box-shadow: 14px 16px 42px rgba(72, 120, 253, 0.42), 10px 12px 28px rgba(0,0,0,0.30);
-    filter: saturate(1.05);
-}
-
-.artist-list {
-    padding-left: 1.2em;
-}
-
-.artist-list li {
-    margin: 6px 0;
-}
-
-#musique {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: min(100%, 1100px);
-}
-
-#musique img {
-    max-width: 100%;
-    height: auto;
-    display: block;
 }
 
 .card iframe {
     width: 100%;
     border: none;
-    border-radius: 10px;
     margin-top: 10px;
 }
 
-.cv-iframe {
-    width: min(90%, 1400px);
-    height: 80vh;
-    margin: 20px auto 100px;
-    display: block;
-    border: none;
-    border-radius: 10px;
-    transition: transform 200ms ease, box-shadow 200ms ease;
+.card iframe:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: var(--lueur-bleue-douce);
+    filter: saturate(1.05);
 }
 
-.cv-iframe:hover {
-    transform: translateY(-4px) scale(1.01);
-    box-shadow: 14px 16px 42px rgba(72, 120, 253, 0.42), 10px 12px 28px rgba(0,0,0,0.30);
+/* image en tête de carte, toujours au même format */
+.card-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin: 0 0 12px;
+}
+
+/* étiquettes (technos, dates, lieux...) */
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 8px 0 12px;
+    padding: 0;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: var(--accent-tres-clair);
+    color: var(--accent-fonce);
+    font-size: 0.85em;
+    font-weight: bold;
+}
+
+/* zone de boutons en bas de carte */
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+
+/* ---------- 7. Boutons et formulaires (commun) ---------- */
+button,
+.bouton {
+    display: inline-block;
+    background-color: var(--accent);
+    color: var(--texte);
+    border: 2px solid var(--accent);
+    border-radius: var(--arrondi);
+    padding: 9px 18px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+button:hover,
+.bouton:hover {
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 0 16px var(--accent-clair);
+}
+
+/* bouton "contour" pour une action secondaire */
+.bouton-secondaire {
+    background-color: transparent;
+    color: var(--accent-fonce);
 }
 
 .card form input,
 .card form textarea {
     width: 100%;
-    max-width: 100%;
     margin-top: 6px;
     padding: 8px;
     box-sizing: border-box;
+    font: inherit;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
 }
 
+
+/* ---------- 8. Galerie d'images (photos avec légende au survol) ---------- */
+.galerie {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));   /* 2 photos par ligne sur téléphone */
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.galerie figure {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--arrondi);
+}
+
+.galerie img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    transition: transform var(--transition-menu), filter var(--transition-menu);
+}
+
+.galerie figure:hover img {
+    transform: scale(1.08);
+    filter: brightness(0.85);
+}
+
+.galerie figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 8px 10px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+    color: var(--texte);
+    font-size: 0.9em;
+    font-weight: bold;
+}
+
+
+/* ---------- 9. Document PDF intégré (CV, attestations...) ---------- */
+.cv-iframe {
+    display: block;
+    width: calc(100% - 2 * var(--marge-page));   /* aligné avec le titre et les cartes */
+    height: 80vh;
+    margin: 20px auto 40px;
+    border: none;
+    border-radius: var(--arrondi);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.cv-iframe:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: var(--lueur-bleue-douce);
+}
+
+
+/* ---------- 10. Moins d'animations si l'utilisateur l'a demandé dans son système ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* =========================================================
+   Sections propres à chaque page
+   (chaque fil ajoute ses règles ici, dans la section de sa page)
+   ========================================================= */
+
+/* ----- Page Portfolio ----- */
+/* galeries de l'accueil : 5 photos par ligne sur ordinateur
+   (15 artistes = 3 lignes pleines, 5 photos de sport = 1 ligne).
+   Sur téléphone et tablette : réglage commun de .galerie (section 8). */
+@media (min-width: 900px) {
+    .galerie-accueil {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+/* pas de soulignement sur la légende quand on survole une photo */
+.galerie-accueil a:hover {
+    text-decoration: none;
+}
+
+/* bannière de la carte Musique : cadrée sur les visages */
+.banniere-musique {
+    object-position: center 30%;
+}
+
+/* sur ordinateur : format large (sur téléphone : 16/9 comme les autres images de carte) */
+@media (min-width: 900px) {
+    .banniere-musique {
+        aspect-ratio: 3 / 1;
+    }
+}
+
+/* ----- Page CV ----- */
+/* (utilise .cv-iframe, section 9) */
+
+/* ----- Page Certifications ----- */
+
+/* toutes les images au même format, sans couper les logos */
 .cert-image {
     display: block;
-    max-width: 100%;
-    height: auto;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background-color: var(--carte);
     margin: 0 0 12px;
-    border-radius: 10px;
 }
 
-.cert-links {
-    padding-left: 1.2em;
+/* les boutons restent en bas de chaque carte, alignés d'une carte à l'autre */
+.cert-grid > .card {
+    display: flex;
+    flex-direction: column;
 }
 
-.cert-links li {
-    margin: 6px 0;
+.cert-grid .card-actions {
+    margin-top: auto;
+    padding-top: 14px;
 }
+
+/* carte CNIL sur toute la largeur : image à gauche, texte à droite (écran >= 900px) */
+@media (min-width: 900px) {
+    .cert-grid > .cert-large {
+        display: grid;
+        grid-template-columns: 2fr 3fr;
+        gap: 24px;
+        align-items: start;
+    }
+
+    .cert-large .cert-image {
+        margin: 0;
+    }
+}
+
+/* bloc qui s'ouvre au clic (balise <details>, sans JavaScript) */
+.cert-details {
+    margin-top: 12px;
+    padding: 0 12px;
+    border: 1px solid var(--accent-clair);
+    border-radius: var(--arrondi);
+}
+
+.cert-details[open] {
+    background-color: var(--accent-tres-clair);
+    padding-bottom: 8px;
+}
+
+.cert-details summary {
+    padding: 10px 0;
+    font-weight: bold;
+    color: var(--accent-fonce);
+    cursor: pointer;
+    list-style: none;           /* enlève le triangle par défaut */
+}
+
+.cert-details summary::-webkit-details-marker {
+    display: none;              /* idem pour Safari */
+}
+
+/* petite flèche qui tourne quand on ouvre */
+.cert-details summary::before {
+    content: "▸";
+    display: inline-block;
+    margin-right: 8px;
+    transition: transform var(--transition);
+}
+
+.cert-details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+.cert-details summary:hover {
+    text-decoration: underline;
+}
+
+.cert-details summary:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* liste des modules avec leur score et une barre */
+.cert-scores {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.cert-scores li {
+    display: grid;
+    grid-template-columns: 1fr auto;   /* nom du module | score */
+    gap: 4px 12px;
+    align-items: center;
+    margin: 0 0 12px;
+}
+
+.cert-scores progress {
+    grid-column: 1 / -1;               /* la barre prend toute la ligne */
+    width: 100%;
+    height: 8px;
+    border: none;
+    border-radius: 999px;
+    overflow: hidden;
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: var(--accent-tres-clair);
+}
+
+.cert-scores progress::-webkit-progress-bar {
+    background-color: var(--accent-tres-clair);
+    border-radius: 999px;
+}
+
+.cert-scores progress::-webkit-progress-value {
+    background-color: var(--accent);
+    border-radius: 999px;
+}
+
+.cert-scores progress::-moz-progress-bar {
+    background-color: var(--accent);
+    border-radius: 999px;
+}
+
+/* ----- Page Projets ----- */
+
+/* ----- Page Expériences professionnelles ----- */
+
+/* ----- Page Veille technologique ----- */
+
+/* ----- Page Contact ----- */
+/* (utilise les boutons et formulaires, section 7) */

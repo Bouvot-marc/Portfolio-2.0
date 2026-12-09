@@ -10,17 +10,17 @@
 
 <body>
 
-<header>
+<header id="haut">
   <nav>
     <ul>
-      <li> <a href="index.html">Mon Portfolio</a> </li>
-      <li> <a href="CV.html">Mon Curriculum Vitae</a> </li>
-      <li> <a id = "haut de page" class = "sur_cette_page" href="Certifications.html">Mes Certifications</a> </li>
-      <li> <a href="Projets.html">Mes Projets</a> </li>
-      <li> <a href="Experience professionnelles.html">Mes Experiences Professionnelles</a> </li>
-      <li> <a href="Veille technologique.html">Ma Veille Technologique</a> </li>      
-      <li> <a href="https://github.com/Bouvot-marc" target = "_blank">Mon GitHub</a> </li>
-      <li> <a href="Contact.html">Me contacter</a> </li>
+      <li><a href="index.html">Mon Portfolio</a></li>
+      <li><a href="CV.html">Mon Curriculum Vitae</a></li>
+      <li><a class="sur_cette_page" aria-current="page" href="Certifications.html">Mes Certifications</a></li>
+      <li><a href="Projets.html">Mes Projets</a></li>
+      <li><a href="Experience professionnelles.html">Mes Expériences Professionnelles</a></li>
+      <li><a href="Veille technologique.html">Ma Veille Technologique</a></li>
+      <li><a href="https://github.com/Bouvot-marc" target="_blank">Mon GitHub</a></li>
+      <li><a href="Contact.html">Me contacter</a></li>
     </ul>
   </nav>
 </header>
@@ -28,58 +28,122 @@
 <main>
   <h1>Mes Certifications</h1>
 
-  <div class="cards-grid">
+  <div class="cards-grid cert-grid">
+
+    <!-- EBIOS -->
     <section class="card">
       <img class="cert-image" src="Illustrations/Illustration EBIOS.jpg" title="Illustration du MOOC EBIOS" alt="Photo d'illustration de l'EBIOS">
       <h2>MOOC EBIOS</h2>
-      <p>Cette année, je me suis certifié au <strong>MOOC EBIOS Risk Manager</strong>, proposé par l'<strong>ANSSI</strong>.</p>
-      <p><a href="Certifications/Attestation MOOC EBIOS.pdf" target="_blank"><strong>Voir l'attestation</strong></a></p>
-      <p><a href="Certifications/Note test final EBIOS.pdf" target="_blank">Voir les résultats de l'évaluation finale</a></p>
+      <ul class="badges">
+        <li class="badge">ANSSI</li>
+        <li class="badge">Club EBIOS</li>
+        <li class="badge">Janvier 2026</li>
+        <li class="badge">Test final : 6/6</li>
+      </ul>
+      <p>En janvier 2026, je me suis certifié au <strong>MOOC EBIOS Risk Manager</strong>, proposé par l'<strong>ANSSI</strong> et le <strong>Club EBIOS</strong>.</p>
+      <div class="card-actions">
+        <a class="bouton" href="Certifications/Attestation MOOC EBIOS.pdf" target="_blank">Voir l'attestation</a>
+        <a class="bouton bouton-secondaire" href="Certifications/Note test final EBIOS.pdf" target="_blank">Résultats du test final</a>
+      </div>
     </section>
 
+    <!-- ANSSI -->
     <section class="card">
       <img class="cert-image" src="Illustrations/Illustration ANSSI.jpg" title="Illustration du MOOC de l'ANSSI" alt="Photo d'illustration de l'ANSSI">
       <h2>MOOC de l'ANSSI</h2>
-      <p>J'ai obtenu cette année mon attestation du <strong>MOOC de l'ANSSI</strong> (Agence Nationale de la Sécurité des Systèmes d'Information).</p>
-      <p><a href="Certifications/Attestation MOOC ANSSI.pdf" target="_blank"><strong>Voir l'attestation</strong></a></p>
+      <ul class="badges">
+        <li class="badge">SecNumacadémie</li>
+        <li class="badge">Novembre 2025</li>
+        <li class="badge">4 modules</li>
+      </ul>
+      <p>J'ai obtenu en novembre 2025 mon attestation du <strong>MOOC de l'ANSSI</strong> (Agence Nationale de la Sécurité des Systèmes d'Information).</p>
+      <details class="cert-details">
+        <summary>Voir mes scores par module</summary>
+        <ul class="cert-scores">
+          <li><span>Panorama de la SSI</span> <strong>88 %</strong> <progress value="88" max="100">88 %</progress></li>
+          <li><span>Sécurité de l'authentification</span> <strong>84 %</strong> <progress value="84" max="100">84 %</progress></li>
+          <li><span>Sécurité sur Internet</span> <strong>88 %</strong> <progress value="88" max="100">88 %</progress></li>
+          <li><span>Sécurité du poste de travail et nomadisme</span> <strong>82 %</strong> <progress value="82" max="100">82 %</progress></li>
+        </ul>
+      </details>
+      <div class="card-actions">
+        <a class="bouton" href="Certifications/Attestation MOOC ANSSI.pdf" target="_blank">Voir l'attestation</a>
+      </div>
     </section>
 
-    <section class="card">
+    <!-- CNIL : carte sur toute la largeur, image à gauche -->
+    <section class="card card-large cert-large">
       <img class="cert-image" src="Illustrations/Illustration CNIL.jpg" title="Illustration du MOOC de la CNIL" alt="Photo d'illustration de la CNIL">
-      <h2>MOOC de la CNIL</h2>
-      <p>J'ai participé à l'atelier du <strong>RGPD</strong> et obtenu mon certificat du MOOC de la <strong>CNIL</strong> (Commission Nationale de l'Informatique et des Libertés).</p>
-      <ol class="cert-links">
-        <li><a href="Certifications/Attestation MOOC CNIL/BOUVOT Marc SIO1_Attestation CNIL Module 1.pdf" target="_blank">Attestation CNIL Module 1 : Le RGPD et ses notions clés</a></li>
-        <li><a href="Certifications/Attestation MOOC CNIL/BOUVOT Marc SIO1_Attestation CNIL Module 2.pdf" target="_blank">Attestation CNIL Module 2 : Les principes de la protection des données</a></li>
-        <li><a href="Certifications/Attestation MOOC CNIL/BOUVOT Marc SIO1_Attestation CNIL Module 3.pdf" target="_blank">Attestation CNIL Module 3 : Les responsabilités des acteurs</a></li>
-        <li><a href="Certifications/Attestation MOOC CNIL/BOUVOT Marc SIO1_Attestation CNIL Module 4.pdf" target="_blank">Attestation CNIL Module 4 : Le DPO et les outils de la conformité</a></li>
-        <li><a href="Certifications/Attestation MOOC CNIL/BOUVOT Marc SIO1_Attestation CNIL Module 5.pdf" target="_blank">Attestation CNIL Module 5 : Les collectivités territoriales</a></li>
-        <li><a href="Certifications/Attestation MOOC CNIL/BOUVOT Marc SIO1_Attestation CNIL Module 6.pdf" target="_blank">Attestation CNIL Module 6 : Travail et données personnelles</a></li>
-      </ol>
+      <div>
+        <h2>MOOC de la CNIL</h2>
+        <ul class="badges">
+          <li class="badge">CNIL</li>
+          <li class="badge">RGPD</li>
+          <li class="badge">Septembre 2025</li>
+          <li class="badge">6 modules</li>
+        </ul>
+        <p>J'ai participé à l'atelier du <strong>RGPD</strong> et obtenu mon certificat du MOOC de la <strong>CNIL</strong> (Commission Nationale de l'Informatique et des Libertés).</p>
+        <details class="cert-details">
+          <summary>Voir les 6 attestations et mes scores</summary>
+          <ol class="cert-scores">
+            <li><a href="Certifications/Attestation MOOC CNIL/BOUVOT Marc SIO1_Attestation CNIL Module 1.pdf" target="_blank">Module 1 : Le RGPD et ses notions clés</a> <strong>80 %</strong> <progress value="80" max="100">80 %</progress></li>
+            <li><a href="Certifications/Attestation MOOC CNIL/BOUVOT Marc SIO1_Attestation CNIL Module 2.pdf" target="_blank">Module 2 : Les principes de la protection des données</a> <strong>81 %</strong> <progress value="81" max="100">81 %</progress></li>
+            <li><a href="Certifications/Attestation MOOC CNIL/BOUVOT Marc SIO1_Attestation CNIL Module 3.pdf" target="_blank">Module 3 : Les responsabilités des acteurs</a> <strong>80 %</strong> <progress value="80" max="100">80 %</progress></li>
+            <li><a href="Certifications/Attestation MOOC CNIL/BOUVOT Marc SIO1_Attestation CNIL Module 4.pdf" target="_blank">Module 4 : Le DPO et les outils de la conformité</a> <strong>93 %</strong> <progress value="93" max="100">93 %</progress></li>
+            <li><a href="Certifications/Attestation MOOC CNIL/BOUVOT Marc SIO1_Attestation CNIL Module 5.pdf" target="_blank">Module 5 : Les collectivités territoriales</a> <strong>92 %</strong> <progress value="92" max="100">92 %</progress></li>
+            <li><a href="Certifications/Attestation MOOC CNIL/BOUVOT Marc SIO1_Attestation CNIL Module 6.pdf" target="_blank">Module 6 : Travail et données personnelles</a> <strong>90 %</strong> <progress value="90" max="100">90 %</progress></li>
+          </ol>
+        </details>
+      </div>
     </section>
 
+    <!-- PIX -->
     <section class="card">
       <img class="cert-image" src="Illustrations/Illustration PIX.jpg" title="Illustration de PIX" alt="Photo d'illustration de PIX">
       <h2>PIX</h2>
+      <ul class="badges">
+        <li class="badge">Lycée : 447 pix (2025)</li>
+        <li class="badge">Collège : 258 pix (2022)</li>
+      </ul>
       <p>J'ai obtenu ma certification <strong>PIX</strong> au lycée Louis Pergaud à Besançon avec un score de <strong>447</strong>.</p>
-      <p><a href="Certifications/Certification PIX Lycee.pdf" target="_blank"><strong>Certification PIX (niveau Lycée)</strong></a></p>
       <p>J'ai obtenu ma certification PIX au collège Aigremont à Roulans avec un score de <strong>258</strong>.</p>
-      <p><a href="Certifications/Certification PIX College.pdf" target="_blank"><strong>Certification PIX (niveau Collège)</strong></a></p>
-      </section>
+      <div class="card-actions">
+        <a class="bouton" href="Certifications/Certification PIX Lycee.pdf" target="_blank">Certification Lycée</a>
+        <a class="bouton bouton-secondaire" href="Certifications/Certification PIX College.pdf" target="_blank">Certification Collège</a>
+      </div>
+    </section>
 
+    <!-- Langue vivante -->
     <section class="card">
       <img class="cert-image" src="Illustrations/Illustration LV.jpg" title="Illustration de la certification de langue vivante" alt="Photo d'illustration de la certification de langue vivante">
       <h2>Langue vivante</h2>
-       <p>J'ai validé ma certification <strong>Langue Vivante</strong> au lycée Louis Pergaud à Besançon avec un niveau <strong>A2+</strong> en anglais et non évalué en espagnol.</p>
-      <p><a href="Certifications/Certification langue vivante.PDF" target="_blank"><strong>Certification Langue Vivante (niveau Lycée)</strong></a></p>
-     </section>
+      <ul class="badges">
+        <li class="badge">Anglais : A2+</li>
+        <li class="badge">Session 2025</li>
+      </ul>
+      <p>J'ai validé ma certification <strong>Langue Vivante</strong> au lycée Louis Pergaud à Besançon avec un niveau <strong>A2+</strong> en anglais et non évalué en espagnol.</p>
+      <details class="cert-details">
+        <summary>Voir le détail en anglais</summary>
+        <ul class="badges">
+          <li class="badge">Compréhension écrite : B1</li>
+          <li class="badge">Expression écrite : A2</li>
+          <li class="badge">Compréhension orale : B1</li>
+          <li class="badge">Expression orale : B2</li>
+        </ul>
+      </details>
+      <div class="card-actions">
+        <a class="bouton" href="Certifications/Certification langue vivante.PDF" target="_blank">Voir la certification</a>
+      </div>
+    </section>
+
   </div>
 </main>
 
 <footer>
-  <p>©Certifications Marc BOUVOT -- Tous droits réservés</p>
+  <p>© Certifications Marc BOUVOT -- Tous droits réservés</p>
 </footer>
 
-</body>
+<a class="retour-haut" href="#haut" title="Revenir en haut de la page">↑</a>
 
+</body>
 </html>
