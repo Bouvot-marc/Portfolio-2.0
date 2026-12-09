@@ -186,7 +186,7 @@ footer {
     border-top: 1px solid rgba(72, 120, 253, 0.35);
 }
 
-/* bouton rond "retour en haut" (lien vers id="haut" posé sur le header) */
+/* bouton rond "retour en haut" : href="#top" remonte en haut de la page (pas d'id à viser : le header est sticky) */
 .retour-haut {
     position: fixed;
     right: 20px;
