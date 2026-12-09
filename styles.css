@@ -911,6 +911,295 @@ button:hover,
 }
 
 /* ----- Page Veille technologique ----- */
+/* boutons du bandeau qui descendent vers les parties de la page */
+.veille-sommaire {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+/* la partie visée n'est pas cachée sous le menu fixe */
+.veille-ancre {
+    scroll-margin-top: 90px;
+}
+
+/* titres de partie sur le fond noir, alignés avec les cartes */
+.veille-titre {
+    margin: 40px var(--marge-page) 0;
+    padding-left: 12px;
+    border-left: 4px solid var(--accent);
+    color: var(--texte);
+}
+
+/* rond bleu avec une lettre ou un chiffre (axes, étapes) */
+.veille-lettre {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    color: var(--texte);
+    font-weight: bold;
+}
+
+/* les 3 axes (A, B, C) et les étapes (1, 2, 3...) : petites tuiles */
+.veille-axes,
+.veille-etapes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+}
+
+@media (min-width: 700px) {
+    .veille-axes {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .veille-etapes {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+}
+
+.veille-axes li,
+.veille-etapes li {
+    padding: 12px;
+    border: 1px solid var(--accent-clair);
+    border-radius: var(--arrondi);
+    background-color: var(--accent-tres-clair);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.veille-axes li:hover,
+.veille-etapes li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 14px var(--accent-clair);
+}
+
+.veille-axes li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.veille-etapes .veille-lettre {
+    margin-bottom: 8px;
+}
+
+.veille-etapes strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--accent-fonce);
+}
+
+/* frise : un point bleu par date ou par moment */
+.veille-frise {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 18px;
+    border-left: 3px solid var(--accent-clair);
+}
+
+.veille-frise li {
+    position: relative;
+    margin: 0 0 14px;
+}
+
+.veille-frise li::before {
+    content: "";
+    position: absolute;
+    left: -26px;
+    top: 4px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--carte);
+}
+
+.veille-frise p {
+    margin: 6px 0 0;
+}
+
+/* définitions (notions, vocabulaire) en petites tuiles */
+.veille-definitions {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+    margin: 12px 0 0;
+}
+
+.veille-definitions div {
+    padding: 10px 12px;
+    border-left: 4px solid var(--accent);
+    border-radius: 0 var(--arrondi) var(--arrondi) 0;
+    background-color: var(--accent-tres-clair);
+}
+
+.veille-definitions dt,
+.veille-criteres dt {
+    font-weight: bold;
+    color: var(--accent-fonce);
+}
+
+.veille-definitions dd,
+.veille-criteres dd {
+    margin: 4px 0 0;
+}
+
+/* critères de tri : une ligne par critère */
+.veille-criteres div {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--accent-tres-clair);
+}
+
+.veille-criteres div:last-child {
+    border-bottom: none;
+}
+
+/* les 3 outils côte à côte sur grand écran */
+@media (min-width: 900px) and (max-width: 1199px) {
+    .veille-outils .card:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 1200px) {
+    .veille-outils {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* bloc qui s'ouvre au clic (balise <details>, sans JavaScript), même look que sur Certifications */
+.veille-details {
+    margin-top: 12px;
+    padding: 0 12px;
+    border: 1px solid var(--accent-clair);
+    border-radius: var(--arrondi);
+}
+
+.veille-details[open] {
+    background-color: var(--accent-tres-clair);
+    padding-bottom: 8px;
+}
+
+.veille-details summary {
+    padding: 10px 0;
+    font-weight: bold;
+    color: var(--accent-fonce);
+    cursor: pointer;
+    list-style: none;
+}
+
+.veille-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.veille-details summary::before {
+    content: "▸";
+    display: inline-block;
+    margin-right: 8px;
+    transition: transform var(--transition);
+}
+
+.veille-details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+.veille-details summary:hover {
+    text-decoration: underline;
+}
+
+.veille-details ul {
+    padding-left: 1.2em;
+}
+
+/* dans un bloc ouvert, les tuiles restent blanches pour bien se voir */
+.veille-details .veille-definitions div {
+    background-color: var(--carte);
+}
+
+.veille-details code {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background-color: var(--carte);
+    color: var(--accent-fonce);
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+}
+
+/* requêtes Google Alerts */
+.veille-details .veille-requetes {
+    list-style: none;
+    padding: 0;
+}
+
+.veille-requetes li {
+    margin: 0 0 10px;
+}
+
+/* la requête passe sous ses étiquettes */
+.veille-requetes code {
+    display: block;
+    width: fit-content;
+    margin-top: 4px;
+}
+
+/* liens plus foncés pour rester lisibles sur le fond bleu clair */
+.veille-details a {
+    color: var(--accent-fonce);
+}
+
+/* tableau comparatif : défile sur le côté sur téléphone */
+.veille-tableau {
+    overflow-x: auto;
+}
+
+.veille-tableau table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    background-color: var(--carte);
+}
+
+.veille-tableau th,
+.veille-tableau td {
+    padding: 8px 10px;
+    border: 1px solid var(--accent-clair);
+    text-align: left;
+    vertical-align: top;
+}
+
+.veille-tableau thead th {
+    background-color: var(--accent);
+    color: var(--texte);
+}
+
+.veille-tableau tbody th {
+    color: var(--accent-fonce);
+}
+
+.veille-tableau tbody tr:hover {
+    background-color: var(--accent-tres-clair);
+}
+
+/* chiffre mis en avant */
+.veille-chiffre {
+    padding: 10px 14px;
+    border-radius: var(--arrondi);
+    background-color: var(--accent-tres-clair);
+    color: var(--accent-fonce);
+}
+
+.veille-chiffre strong {
+    font-size: 1.8em;
+}
 
 /* ----- Page Contact ----- */
 /* le haut de la carte n'est pas caché par le menu fixe quand on clique sur un lien #... */

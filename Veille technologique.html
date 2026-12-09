@@ -27,10 +27,335 @@
 </header>
 
 <main>
+  <section class="hero">
+    <h1>Ma Veille Technologique</h1>
+    <p>Mon sujet de veille est <strong>l'informatique quantique</strong>. Je l'ai mise en place en 2ᵉ année de <strong>BTS SIO</strong> (option <strong>SISR</strong>) avec trois outils : <strong>Feedly</strong>, <strong>Google Alerts</strong> et <strong>Inoreader</strong>.</p>
+    <div class="veille-sommaire">
+      <a class="bouton" href="#sujet">Mon sujet</a>
+      <a class="bouton bouton-secondaire" href="#methode">Ma méthode</a>
+      <a class="bouton bouton-secondaire" href="#outils">Mes outils</a>
+      <a class="bouton bouton-secondaire" href="#organisation">Mon organisation</a>
+      <a class="bouton bouton-secondaire" href="#syntheses">Mes synthèses</a>
+    </div>
+  </section>
+
+  <div class="cards-grid">
+    <section class="card card-large veille-ancre" id="sujet">
+      <h2>Mon sujet : l'informatique quantique</h2>
+      <ul class="badges">
+        <li class="badge">Qubits</li>
+        <li class="badge">Cryptographie post-quantique</li>
+        <li class="badge">ANSSI</li>
+        <li class="badge">NIST</li>
+      </ul>
+      <p>J'ai choisi l'informatique quantique parce que c'est un domaine qui avance vite et qui aura un effet direct sur mon futur métier en option SISR. Les ordinateurs quantiques ne remplaceront pas nos serveurs, mais un ordinateur quantique assez puissant pourrait casser les algorithmes de chiffrement utilisés aujourd'hui (RSA, courbes elliptiques). Or ces algorithmes protègent nos <strong>VPN</strong>, nos <strong>certificats TLS</strong> et nos <strong>connexions SSH</strong>. Suivre ce sujet, c'est donc aussi suivre l'avenir de la sécurité des réseaux.</p>
+      <p>J'ai découpé le sujet en <strong>3 axes</strong>. Chaque axe correspond à un dossier dans mes agrégateurs et à un groupe de mots-clés.</p>
+      <ul class="veille-axes">
+        <li>
+          <span class="veille-lettre">A</span>
+          <div><strong>Matériel et recherche</strong><br>Annonces des constructeurs, records de qubits, correction d'erreurs, publications scientifiques.</div>
+        </li>
+        <li>
+          <span class="veille-lettre">B</span>
+          <div><strong>Cryptographie post-quantique</strong><br>Normes NIST, recommandations ANSSI, mises à jour d'OpenSSL, OpenSSH, navigateurs, VPN.</div>
+        </li>
+        <li>
+          <span class="veille-lettre">C</span>
+          <div><strong>Écosystème et usages</strong><br>Startups françaises, investissements, cloud quantique, premiers cas d'usage.</div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Où en est-on fin 2026 ?</h2>
+      <p>Quelques repères relevés pendant la mise en place de ma veille :</p>
+      <ol class="veille-frise">
+        <li>
+          <span class="badge">Août 2024</span>
+          <p>Le <strong>NIST</strong> publie les trois premières normes de cryptographie post-quantique, dont <strong>ML-KEM</strong> (FIPS 203) pour l'échange de clés et <strong>ML-DSA</strong> (FIPS 204) pour la signature.</p>
+        </li>
+        <li>
+          <span class="badge">Juin 2026</span>
+          <p>L'<strong>ANSSI</strong> annonce qu'à partir de <strong>2027</strong> elle ne certifiera plus les produits de sécurité sans cryptographie post-quantique, et qu'à l'horizon <strong>2030</strong> les achats des administrations devront porter sur des solutions résistantes au quantique.</p>
+        </li>
+        <li>
+          <span class="badge">Juillet 2026</span>
+          <p><strong>IBM</strong> et l'université de Chicago annoncent un calcul sur <strong>70 qubits logiques</strong>, avec un taux d'erreur logique environ dix fois plus faible que le taux d'erreur physique.</p>
+        </li>
+        <li>
+          <span class="badge">En France</span>
+          <p>Je suis aussi Pasqal, Alice &amp; Bob, Quandela, et les laboratoires du CNRS et du CEA.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>L'enjeu pour un technicien SISR</h2>
+      <p>Pour un administrateur systèmes et réseaux, la question n'est pas de programmer un ordinateur quantique, mais de <strong>préparer le système d'information à la cryptographie post-quantique</strong> :</p>
+      <ul>
+        <li>savoir où l'on utilise de la cryptographie (VPN, certificats, SSH, HTTPS, Wi-Fi d'entreprise) : c'est l'<strong>inventaire cryptographique</strong> ;</li>
+        <li>choisir des équipements et des logiciels capables de changer d'algorithme facilement : c'est l'<strong>agilité cryptographique</strong> ;</li>
+        <li>suivre les recommandations de l'<strong>ANSSI</strong> et les mises à jour des éditeurs (OpenSSL, OpenSSH, pare-feu, VPN).</li>
+      </ul>
+    </section>
+
+    <section class="card card-large">
+      <h2>Les notions de base</h2>
+      <p>Ces termes reviennent dans presque tous les articles. Ce sont aussi les mots-clés de base de ma veille.</p>
+      <dl class="veille-definitions">
+        <div><dt>Qubit</dt><dd>Unité d'information quantique. Là où un bit vaut 0 ou 1, un qubit peut être dans une combinaison des deux.</dd></div>
+        <div><dt>Superposition</dt><dd>Capacité d'un qubit à être dans plusieurs états à la fois jusqu'à ce qu'on le mesure.</dd></div>
+        <div><dt>Intrication</dt><dd>Lien entre deux qubits : l'état de l'un dépend de l'état de l'autre, même à distance.</dd></div>
+        <div><dt>Décohérence</dt><dd>Perte de l'état quantique à cause de l'environnement (chaleur, bruit). C'est la principale source d'erreurs.</dd></div>
+        <div><dt>Qubit physique / logique</dt><dd>Un qubit logique est construit à partir de plusieurs qubits physiques pour corriger leurs erreurs. C'est l'indicateur à surveiller.</dd></div>
+        <div><dt>Correction d'erreurs quantiques</dt><dd>Techniques qui détectent et corrigent les erreurs des qubits. Sans elle, pas de calcul fiable à grande échelle.</dd></div>
+        <div><dt>Avantage quantique</dt><dd>Moment où un ordinateur quantique résout un problème mieux qu'un supercalculateur classique.</dd></div>
+        <div><dt>Algorithme de Shor</dt><dd>Algorithme quantique capable de factoriser de grands nombres, donc en théorie de casser RSA.</dd></div>
+        <div><dt>Cryptographie post-quantique (PQC)</dt><dd>Nouveaux algorithmes de chiffrement conçus pour résister aux ordinateurs quantiques, mais qui tournent sur nos machines actuelles.</dd></div>
+        <div><dt>« Harvest now, decrypt later »</dt><dd>Voler aujourd'hui des données chiffrées pour les déchiffrer plus tard, quand l'ordinateur quantique sera disponible.</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <h2 class="veille-titre veille-ancre" id="methode">Ma méthode</h2>
+  <div class="cards-grid">
+    <section class="card card-large">
+      <h2>Le cycle de veille</h2>
+      <p>Une veille fonctionne comme un cycle qui se répète. C'est ce cycle qui m'a servi de plan pour configurer mes trois outils.</p>
+      <ol class="veille-etapes">
+        <li><span class="veille-lettre">1</span><strong>Cibler</strong>Je délimite le sujet en quelques axes et je choisis les mots-clés (en français et en anglais).</li>
+        <li><span class="veille-lettre">2</span><strong>Sourcer</strong>Je repère des sources fiables : médias spécialisés, laboratoires, constructeurs, organismes officiels.</li>
+        <li><span class="veille-lettre">3</span><strong>Collecter</strong>Je branche ces sources dans des outils qui récupèrent les nouveautés à ma place (agrégation).</li>
+        <li><span class="veille-lettre">4</span><strong>Trier</strong>Je lis les titres, je garde ce qui est pertinent et fiable, j'écarte le reste (curation).</li>
+        <li><span class="veille-lettre">5</span><strong>Diffuser</strong>Je rédige une courte synthèse et je partage les articles utiles.</li>
+      </ol>
+      <details class="veille-details">
+        <summary>Voir le vocabulaire de la veille</summary>
+        <dl class="veille-definitions">
+          <div><dt>Source</dt><dd>Origine d'une information : un site, un blog, une revue, un organisme, un compte. Sa fiabilité conditionne celle de toute la veille.</dd></div>
+          <div><dt>Mot-clé</dt><dd>Terme ou expression qui décrit le sujet et sert à filtrer l'information.</dd></div>
+          <div><dt>Requête</dt><dd>Combinaison de mots-clés avec des opérateurs, par exemple <code>"informatique quantique" OR "ordinateur quantique"</code>.</dd></div>
+          <div><dt>Opérateurs booléens</dt><dd>OR (l'un ou l'autre), - (exclure un terme), les guillemets (expression exacte), site: (limiter à un site).</dd></div>
+          <div><dt>Flux RSS</dt><dd>Fichier (format XML) publié par un site, qui liste ses derniers articles. Un lecteur de flux le consulte automatiquement.</dd></div>
+          <div><dt>Agrégateur</dt><dd>Outil qui rassemble en un seul endroit les flux de nombreuses sources (Feedly, Inoreader).</dd></div>
+          <div><dt>Flux filtré</dt><dd>Flux RSS qui ne contient que les articles correspondant à une requête : alerte Google, ou recherche Bing Actualités au format RSS.</dd></div>
+          <div><dt>Feed / dossier</dt><dd>Regroupement de sources dans un agrégateur. Feedly parle de Feeds, Inoreader de dossiers.</dd></div>
+          <div><dt>Dashboard</dt><dd>Tableau de bord : page d'accueil qui affiche d'un coup d'œil les nouveautés.</dd></div>
+          <div><dt>Curation</dt><dd>Sélection, vérification et mise en valeur des contenus les plus utiles parmi tout ce qui a été collecté.</dd></div>
+          <div><dt>Tag</dt><dd>Mot attaché à un article pour le classer (par exemple #pqc).</dd></div>
+          <div><dt>Board</dt><dd>Sur Feedly, espace où l'on enregistre des articles choisis pour les retrouver ou les partager.</dd></div>
+          <div><dt>OPML</dt><dd>Fichier qui contient une liste d'abonnements RSS, pour les exporter d'un outil et les importer dans un autre.</dd></div>
+          <div><dt>Signal faible</dt><dd>Information isolée et encore peu visible qui annonce peut-être une tendance.</dd></div>
+          <div><dt>Infobésité</dt><dd>Excès d'information qui noie l'essentiel. La curation sert justement à l'éviter.</dd></div>
+        </dl>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Veille « push » et « pull »</h2>
+      <ul>
+        <li><strong>Pull (tirer)</strong> : c'est moi qui vais chercher l'information, par exemple en visitant les sites ou en faisant une recherche.</li>
+        <li><strong>Push (pousser)</strong> : c'est l'information qui vient à moi, grâce aux flux RSS, aux alertes par e-mail ou aux notifications.</li>
+      </ul>
+      <p>Une bonne veille repose surtout sur le <strong>push</strong> : les outils travaillent en continu et je n'ai plus qu'à trier. Le pull reste utile pour approfondir un article ou vérifier une information.</p>
+      <p>Je travaille en <strong>français et en anglais</strong> : la majorité des annonces techniques sortent d'abord en anglais, alors que les décisions de l'ANSSI sont en français.</p>
+    </section>
+
+    <section class="card">
+      <h2>Mes critères de tri</h2>
+      <p>Pour décider si je garde un article, je me pose ces questions :</p>
+      <dl class="veille-criteres">
+        <div><dt>Pertinence</dt><dd>L'article concerne-t-il un de mes trois axes ? Apporte-t-il quelque chose de nouveau ?</dd></div>
+        <div><dt>Fiabilité</dt><dd>Qui publie ? Un organisme, un laboratoire, un média reconnu, ou un site commercial anonyme ?</dd></div>
+        <div><dt>Fraîcheur</dt><dd>L'information est-elle récente, ou s'agit-il d'une vieille annonce reprise ?</dd></div>
+        <div><dt>Recoupement</dt><dd>Une deuxième source sérieuse confirme-t-elle l'information ?</dd></div>
+        <div><dt>Utilité SISR</dt><dd>Est-ce que cela change quelque chose pour l'administration d'un réseau (produit, norme, calendrier) ?</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <h2 class="veille-titre veille-ancre" id="outils">Mes outils</h2>
+  <div class="cards-grid">
+    <section class="card card-large">
+      <h2>Comment mes trois outils travaillent ensemble</h2>
+      <p>Chaque outil a un rôle précis. Je n'ai pas voulu trois outils qui font la même chose, mais une chaîne complète qui couvre tout le cycle de veille.</p>
+      <ol class="veille-etapes">
+        <li><span class="veille-lettre">1</span><strong>Google Alerts</strong>Capte les mots-clés sur tout le web.</li>
+        <li><span class="veille-lettre">2</span><strong>Inoreader</strong>Reçoit les alertes en RSS : archive, tags, recherche.</li>
+        <li><span class="veille-lettre">3</span><strong>Feedly</strong>Lecture quotidienne des sources de référence.</li>
+        <li><span class="veille-lettre">4</span><strong>Synthèse</strong>Fiche mensuelle, portfolio, partage.</li>
+      </ol>
+      <details class="veille-details">
+        <summary>Voir le comparatif des trois outils</summary>
+        <div class="veille-tableau">
+          <table>
+            <thead>
+              <tr><th>Critère</th><th>Feedly</th><th>Google Alerts</th><th>Inoreader</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>Type d'outil</th><td>Agrégateur RSS</td><td>Alertes par mots-clés</td><td>Agrégateur RSS</td></tr>
+              <tr><th>Mode de veille</th><td>Push (sources choisies)</td><td>Push (tout le web)</td><td>Push + pull (recherche)</td></tr>
+              <tr><th>Limite gratuite</th><td>100 sources, 3 feeds</td><td>Pas de limite affichée</td><td>150 abonnements</td></tr>
+              <tr><th>Organisation</th><td>Feeds, Boards</td><td>Liste d'alertes</td><td>Dossiers, tags</td></tr>
+              <tr><th>Recherche</th><td>Offre payante</td><td>Non (outil de surveillance)</td><td>Oui</td></tr>
+              <tr><th>Curation</th><td>Manuelle (Read Later, Board)</td><td>Par la requête</td><td>Manuelle (tags)</td></tr>
+              <tr><th>Partage</th><td>Lien, e-mail, Board, OPML</td><td>E-mail, URL du flux</td><td>Lien, e-mail, OPML</td></tr>
+              <tr><th>Mon usage</th><td>Lecture quotidienne</td><td>Détection</td><td>Archivage et synthèse</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <div class="cards-grid veille-outils">
+    <section class="card">
+      <h2>Google Alerts</h2>
+      <ul class="badges">
+        <li class="badge">Détection</li>
+        <li class="badge">Push</li>
+        <li class="badge">6 alertes</li>
+      </ul>
+      <p>Google Alerts surveille le web à partir de mots-clés. Je n'ai pas à choisir les sources à l'avance : c'est mon <strong>filet de sécurité</strong> pour repérer des articles publiés sur des sites que je ne suis pas encore.</p>
+      <p>Mes alertes sont envoyées en <strong>flux RSS</strong> (et pas par e-mail), puis récupérées dans Inoreader.</p>
+      <details class="veille-details">
+        <summary>Voir mes 6 requêtes</summary>
+        <ul class="veille-requetes">
+          <li><span class="badge">A</span> <span class="badge">FR</span> <code>"informatique quantique" OR "ordinateur quantique"</code></li>
+          <li><span class="badge">A</span> <span class="badge">EN</span> <code>"logical qubit" OR "quantum error correction"</code></li>
+          <li><span class="badge">B</span> <span class="badge">Toutes langues</span> <code>"post-quantique" OR "post-quantum cryptography" OR "ML-KEM"</code></li>
+          <li><span class="badge">B</span> <span class="badge">FR</span> <code>quantique site:cyber.gouv.fr</code></li>
+          <li><span class="badge">C</span> <span class="badge">FR</span> <code>Pasqal OR Quandela OR "Alice &amp; Bob" quantique</code></li>
+          <li><span class="badge">Filtre</span> <span class="badge">EN</span> <code>"quantum computing" -crypto -bitcoin -stock</code></li>
+        </ul>
+        <p><strong>Pourquoi exclure certains mots ?</strong> Les premiers jours, la moitié des résultats en anglais parlait de bourse et de cryptomonnaies. L'opérateur - m'a permis d'éliminer ce bruit sans perdre d'articles techniques.</p>
+      </details>
+      <details class="veille-details">
+        <summary>Points forts et limites</summary>
+        <p><strong>Points forts :</strong> gratuit et très simple, couvre tout le web, sortie RSS facile à brancher dans un agrégateur.</p>
+        <p><strong>Limites :</strong> résultats parfois redondants ou de qualité inégale, pas d'interface de lecture, peu de réglages fins.</p>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Feedly</h2>
+      <ul class="badges">
+        <li class="badge">Lecture quotidienne</li>
+        <li class="badge">Push</li>
+        <li class="badge">3 feeds · 14 sources</li>
+      </ul>
+      <p>Feedly est mon <strong>lecteur principal</strong> : je lis chaque jour les nouveautés de mes sources de référence, classées par axe (un feed par axe). J'utilise l'offre gratuite, limitée à 100 sources et 3 feeds.</p>
+      <p>Mon <strong>Board privé « Synthèse mensuelle »</strong> garde les articles qui serviront à la fiche du mois.</p>
+      <details class="veille-details">
+        <summary>Voir mes feeds et mes sources</summary>
+        <p><strong>Quantique – Recherche</strong> (axe A)</p>
+        <ul>
+          <li><a href="https://www.sciencedaily.com" target="_blank">ScienceDaily</a> (rubrique quantique)</li>
+          <li><a href="https://lejournal.cnrs.fr" target="_blank">CNRS Le journal</a></li>
+          <li><a href="https://research.google/blog" target="_blank">Blog Google Research</a></li>
+          <li>Flux Bing « quantum error correction »</li>
+        </ul>
+        <p><strong>Post-quantique &amp; cyber</strong> (axe B)</p>
+        <ul>
+          <li><a href="https://www.it-connect.fr" target="_blank">IT-Connect</a></li>
+          <li><a href="https://www.lemagit.fr" target="_blank">LeMagIT</a></li>
+          <li><a href="https://cyber.gouv.fr" target="_blank">Actualités de l'ANSSI</a></li>
+          <li>Blog NIST Cybersecurity Insights</li>
+          <li>Flux Bing « cryptographie post-quantique », « post-quantum cryptography » et « ANSSI quantique »</li>
+        </ul>
+        <p><strong>Écosystème</strong> (axe C)</p>
+        <ul>
+          <li><a href="https://thequantuminsider.com" target="_blank">The Quantum Insider</a></li>
+          <li><a href="https://www.lemondeinformatique.fr" target="_blank">Le Monde Informatique</a></li>
+          <li>Flux Bing « informatique quantique »</li>
+        </ul>
+        <p>Réglages : vue « titres seuls » et marquage comme lu au défilement dans toutes les vues.</p>
+      </details>
+      <details class="veille-details">
+        <summary>Points forts et limites</summary>
+        <p><strong>Points forts :</strong> interface claire, ajout d'une source en collant simplement l'URL, application mobile pratique pour lire dans le bus.</p>
+        <p><strong>Limites :</strong> offre gratuite limitée à 3 feeds et 100 sources, flux Google Alerts et Google Actualités refusés, pas de recherche dans les articles, filtrage par IA payant.</p>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Inoreader</h2>
+      <ul class="badges">
+        <li class="badge">Archivage</li>
+        <li class="badge">Push + pull</li>
+        <li class="badge">Tags</li>
+      </ul>
+      <p>Inoreader est mon <strong>centre d'archivage</strong> : il reçoit les flux Google Alerts, je classe les articles retenus avec des tags et je fais mes recherches. Son offre gratuite permet 150 abonnements et la recherche dans les articles.</p>
+      <details class="veille-details">
+        <summary>Voir mes dossiers et mes tags</summary>
+        <ul>
+          <li><strong>Dossier Alertes Google</strong> : les 6 flux de mes alertes.</li>
+          <li><strong>Dossier Recherche</strong> : le flux arXiv quant-ph (trop volumineux pour Feedly, plus confortable ici avec la recherche).</li>
+        </ul>
+        <ul class="badges">
+          <li class="badge">#pqc</li>
+          <li class="badge">#synthese</li>
+          <li class="badge">#materiel</li>
+        </ul>
+        <p>Les tags #anssi et #startup seront créés au premier article qui s'y rapporte. Les articles tagués #synthese sont ceux que je reprends dans ma fiche mensuelle.</p>
+      </details>
+      <details class="veille-details">
+        <summary>Points forts et limites</summary>
+        <p><strong>Points forts :</strong> 150 abonnements en gratuit, recherche dans les articles incluse, tags et tableau de bord très pratiques pour l'archivage.</p>
+        <p><strong>Limites :</strong> interface plus chargée avec de la publicité, règles et filtres automatiques payants, prise en main un peu plus longue que Feedly.</p>
+      </details>
+    </section>
+  </div>
+
+  <h2 class="veille-titre veille-ancre" id="organisation">Mon organisation</h2>
   <div class="cards-grid">
     <section class="card">
-      <h2>Veille Technologique</h2>
-      <p>Cette page est <strong>en construction</strong>. Les <strong>articles</strong> et <strong>sujets de veille</strong> seront ajoutés ici.</p>
+      <h2>Ma routine</h2>
+      <ol class="veille-frise">
+        <li>
+          <span class="badge">Chaque matin · 10 min</span>
+          <p>Sur la page <strong>Today</strong> de Feedly, en vue titres seuls, je marque comme lus les articles hors sujet. Pour les autres, je décide : <strong>ignorer</strong>, <strong>Read Later</strong> (à lire en entier) ou <strong>Board</strong> (pour la synthèse du mois).</p>
+        </li>
+        <li>
+          <span class="badge">Le soir</span>
+          <p>Je lis les articles mis en Read Later. Avant de retenir une information forte (un record, une annonce réglementaire), je vérifie qu'une <strong>deuxième source</strong> la confirme.</p>
+        </li>
+        <li>
+          <span class="badge">Chaque vendredi · 30 min</span>
+          <p>Dans <strong>Inoreader</strong>, je parcours les alertes Google, j'élimine les doublons et les pages peu fiables, puis je pose un tag sur chaque article retenu.</p>
+        </li>
+        <li>
+          <span class="badge">Chaque mois</span>
+          <p>J'écris une <strong>synthèse</strong> et je la publie sur mon portfolio.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Les limites et mes solutions</h2>
+      <p class="veille-chiffre"><strong>164</strong> articles sur <strong>241</strong> ne parlaient pas de quantique ma première semaine</p>
+      <p>Les médias généralistes publient beaucoup d'articles hors sujet. Je les garde quand même, parce qu'ils donnent le point de vue français et « administrateur réseau » sur le sujet, mais je marque comme lu, à la main, tout ce qui ne parle pas de quantique : le filtrage automatique est payant.</p>
+      <ul>
+        <li>Feedly gratuit refuse les flux <strong>Google Alerts</strong> et <strong>Google Actualités</strong> : ils sont donc dans Inoreader. Dans Feedly, j'utilise à la place des flux <strong>Bing Actualités</strong> au format RSS (sans « OR » entre guillemets, sinon le flux est vide).</li>
+        <li>Le blog <strong>IBM Quantum</strong> n'a pas de flux RSS : ses annonces me parviennent par The Quantum Insider et par les flux filtrés.</li>
+        <li><strong>Google Quantum AI</strong> n'a pas de flux RSS non plus : je l'ai remplacé par le blog Google Research.</li>
+      </ul>
+    </section>
+
+    <section class="card card-large veille-ancre" id="syntheses">
+      <h2>Mes synthèses mensuelles</h2>
+      <ul class="badges">
+        <li class="badge">À venir</li>
+      </ul>
+      <p>Le vrai partage de ma veille passe par la <strong>synthèse mensuelle</strong> : une page qui reprend les trois à cinq informations importantes du mois, avec leurs sources. Je la prépare à partir de mon Board Feedly « Synthèse mensuelle » et de mon tag #synthese dans Inoreader.</p>
+      <p>Mes synthèses seront publiées ici.</p>
+    </section>
+
+    <section class="card card-large">
+      <h2>Ce que j'en retiens</h2>
+      <p>Mettre en place cette veille m'a surtout appris qu'<strong>un outil seul ne suffit pas</strong>. Feedly est agréable pour lire chaque jour, mais il ne voit que les sources que je lui ai données. Google Alerts couvre tout le web, mais sans aucun tri. Inoreader permet d'archiver et de retrouver l'information, mais il est moins confortable pour la lecture quotidienne. Utilisés ensemble, ils couvrent tout le cycle de veille.</p>
+      <p>Sur le fond, ce sujet m'a montré que l'informatique quantique n'est pas qu'un thème de laboratoire. Avec les nouvelles exigences de l'ANSSI, les entreprises vont devoir faire l'inventaire de leur cryptographie et mettre à jour leurs VPN, certificats et équipements dans les prochaines années. C'est typiquement le genre de chantier qu'un technicien SISR peut avoir à mener.</p>
+      <p>Pour la suite de l'année, je compte améliorer mes requêtes pour réduire le bruit, enrichir mes sources francophones et tenir ma synthèse mensuelle à jour.</p>
     </section>
   </div>
 </main>
