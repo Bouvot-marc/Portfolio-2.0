@@ -211,6 +211,23 @@ footer {
     box-shadow: var(--lueur-blanche);
 }
 
+/* avec JavaScript (script.js) : le bouton est caché tout en haut de la page
+   et apparaît en glissant quand on descend (classe .visible ajoutée par script.js) */
+.js .retour-haut {
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 20px;
+    scale: 0.8;
+    transition: opacity 300ms ease, visibility 300ms ease, translate 300ms ease, scale 300ms ease, transform var(--transition), box-shadow var(--transition);
+}
+
+.js .retour-haut.visible {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+    scale: 1;
+}
+
 
 /* ---------- 5. Bandeau d'introduction (haut de page, optionnel) ---------- */
 .hero {
