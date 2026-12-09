@@ -635,4 +635,52 @@ button:hover,
 /* ----- Page Veille technologique ----- */
 
 /* ----- Page Contact ----- */
-/* (utilise les boutons et formulaires, section 7) */
+/* le haut de la carte n'est pas caché par le menu fixe quand on clique sur un lien #... */
+#formulaire,
+#merci {
+    scroll-margin-top: 90px;
+}
+
+#formulaire label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+/* le texte tapé reste en normal (le label est en gras) */
+#formulaire input,
+#formulaire textarea {
+    font-weight: normal;
+}
+
+/* contour bleu sur le champ où l'on écrit */
+#formulaire input:focus,
+#formulaire textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-tres-clair);
+}
+
+/* nom et email côte à côte sur ordinateur */
+@media (min-width: 900px) {
+    .contact-ligne {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--espace);
+    }
+}
+
+/* case anti-robots (Web3Forms) : invisible pour les visiteurs */
+.champ-cache {
+    display: none;
+}
+
+/* carte "Message envoyé" : cachée, elle s'affiche quand l'adresse finit par #merci */
+.message-merci {
+    display: none;
+}
+
+.message-merci:target {
+    display: block;
+    border-color: var(--accent);
+    box-shadow: var(--lueur-bleue-douce);
+}

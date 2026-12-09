@@ -1,14 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Contact - Marc BOUVOT</title>
-    <link rel = "stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
-
-
 <body>
 
 <header id="haut">
@@ -27,14 +24,52 @@
 </header>
 
 <main>
+  <section class="hero">
+    <h1>Me contacter</h1>
+    <p>Une question sur mon parcours ou sur mes projets ? Vous pouvez m'envoyer un message avec le formulaire, m'écrire un mail ou voir mon travail sur GitHub.</p>
+    <div class="card-actions">
+      <a class="bouton" href="#formulaire">Écrire un message</a>
+      <a class="bouton bouton-secondaire" href="CV.html">Voir mon CV</a>
+    </div>
+  </section>
+
   <div class="cards-grid">
+    <section class="card card-large message-merci" id="merci">
+      <h2>Message envoyé ✔</h2>
+      <p>Merci, votre message a bien été envoyé. Je vous répondrai dès que possible.</p>
+    </section>
+
     <section class="card">
-      <h2>Me contacter</h2>
-      <p>Utilisez le formulaire ci-dessous pour m'envoyer un message.</p>
-      <form action="#" method="post">
-        <label><strong>Nom</strong><br><input type="text" name="nom"></label><br>
-        <label><strong>Email</strong><br><input type="email" name="email"></label><br>
-        <label><strong>Message</strong><br><textarea name="message" rows="6"></textarea></label><br>
+      <h2>Par mail</h2>
+      <p>marc.bouvot@gmail.com</p>
+      <div class="card-actions">
+        <a class="bouton" href="mailto:marc.bouvot@gmail.com?subject=Contact%20depuis%20le%20portfolio">M'écrire un mail</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Sur GitHub</h2>
+      <p>Mes dépôts et le code de ce portfolio : <strong>Bouvot-marc</strong></p>
+      <div class="card-actions">
+        <a class="bouton" href="https://github.com/Bouvot-marc" target="_blank">Voir mon GitHub</a>
+      </div>
+    </section>
+
+    <section class="card card-large" id="formulaire">
+      <h2>Laisser un message</h2>
+      <p>Remplissez le formulaire : je reçois votre message directement dans ma boîte mail.</p>
+      <form action="https://api.web3forms.com/submit" method="post">
+        <input type="hidden" name="access_key" value="25203773-8aeb-40f6-a2c7-f6486da28167">
+        <input type="hidden" name="subject" value="Nouveau message depuis le portfolio">
+        <input type="hidden" name="from_name" value="Portfolio Marc BOUVOT">
+        <input type="hidden" name="redirect" value="https://bouvot-marc.github.io/Portfolio-2.0/Contact.html#merci">
+        <input type="checkbox" name="botcheck" class="champ-cache" tabindex="-1" autocomplete="off">
+
+        <div class="contact-ligne">
+          <label>Nom<input type="text" name="nom" autocomplete="name" placeholder="Votre nom" required></label>
+          <label>Email<input type="email" name="email" autocomplete="email" placeholder="exemple@mail.fr" required></label>
+        </div>
+        <label>Message<textarea name="message" rows="6" placeholder="Votre message" required></textarea></label>
         <button type="submit">Envoyer</button>
       </form>
     </section>
