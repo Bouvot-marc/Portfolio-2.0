@@ -4,14 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Portfolio - Marc BOUVOT</title>
-    <link rel="stylesheet" href="styles.css?v=20261209e">
-    <script src="script.js?v=20261209e"></script>
+    <link rel="stylesheet" href="styles.css?v=20261209f">
+    <script src="script.js?v=20261209f"></script>
 </head>
 <body>
 
 <header>
+  <button class="menu-burger" type="button" aria-expanded="false" aria-controls="menu-principal">
+    <span class="burger-icone" aria-hidden="true"><span></span><span></span><span></span></span>
+    Menu
+  </button>
   <nav>
-    <ul>
+    <ul id="menu-principal">
       <li><a class="sur_cette_page" aria-current="page" href="index.html">Mon Portfolio</a></li>
       <li><a href="CV.html">Mon Curriculum Vitae</a></li>
       <li><a href="Certifications.html">Mes Certifications</a></li>
@@ -26,7 +30,8 @@
 
 <main>
   <section class="hero">
-    <h1>Bienvenue sur mon Portfolio</h1>
+    <p class="hero-intro">Bienvenue sur mon Portfolio</p>
+    <h1 class="hero-nom"><span class="machine">Marc BOUVOT</span></h1>
     <p>Étudiant en <strong>BTS SIO</strong> option <strong>SISR</strong> au Lycée Louis Pergaud à Besançon.</p>
     <a class="bouton" href="CV.html">Voir mon CV</a>
     <a class="bouton bouton-secondaire" href="Projets.html">Mes projets</a>

@@ -1,15 +1,51 @@
 /* =========================================================
    styles.css — Portfolio Marc BOUVOT
-   Charte commune v1, validée par Marc le 09/12/2026.
+   Charte commune v2 (09/12/2026) : police Poppins, fond animé, cartes 3D,
+   menu souligné + burger, nom tapé à la machine (idées 1 à 6 choisies par Marc).
    - Compatible avec le HTML actuel (mêmes noms de classes).
-   - HTML + CSS uniquement, aucun JavaScript.
+   - Le site reste lisible sans JavaScript ; script.js ajoute les animations.
    ========================================================= */
+
+
+/* ---------- 0. Police Poppins (choisie par Marc le 09/12, fichiers dans polices/, aucun service externe, licence libre OFL) ---------- */
+@font-face {
+    font-family: "Poppins";
+    src: url("polices/poppins-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Poppins";
+    src: url("polices/poppins-600.woff2") format("woff2");
+    font-weight: 500 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Poppins";
+    src: url("polices/poppins-700.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Poppins";
+    src: url("polices/poppins-800.woff2") format("woff2");
+    font-weight: 800 900;
+    font-style: normal;
+    font-display: swap;
+}
 
 
 /* ---------- 1. Variables de la charte ---------- */
 :root {
     /* Couleurs */
     --fond: #000000;            /* fond des pages, en-tête, pied de page */
+    --fond-nuit: #10204f;       /* bleu nuit du fond animé et du bandeau */
     --texte: #ffffff;           /* texte sur fond noir */
     --texte-doux: #c8c8c8;      /* texte secondaire sur fond noir */
     --carte: #ffffff;           /* fond des cartes */
@@ -19,24 +55,26 @@
     --accent-clair: rgba(72, 120, 253, 0.45);
     --accent-tres-clair: rgba(72, 120, 253, 0.12);
 
-    /* Police */
-    --police: Arial, Helvetica, sans-serif;
+    /* Polices */
+    --police: "Poppins", Arial, Helvetica, sans-serif;
+    --police-titres: "Poppins", Arial, Helvetica, sans-serif;
 
     /* Formes et espaces */
-    --arrondi: 10px;
-    --arrondi-carte: 12px;
-    --espace: 16px;
+    --arrondi: 12px;
+    --arrondi-carte: 18px;
+    --espace: 20px;
     --marge-page: 10%;          /* marge gauche/droite du contenu */
 
-    /* Ombres et lueurs */
-    --ombre-carte: 0 6px 20px rgba(0, 0, 0, 0.25);
+    /* Ombres et lueurs (ombres bleutées) */
+    --ombre-carte: 0 12px 32px rgba(72, 120, 253, 0.18), 0 2px 8px rgba(0, 0, 0, 0.35);
     --lueur-blanche: 4px 4px 25px #ffffff;
     --lueur-bleue: 0 0 0 2px rgba(72, 120, 253, 0.35), 0 0 24px rgba(72, 120, 253, 0.45), 14px 16px 42px rgba(72, 120, 253, 0.50), 10px 12px 28px rgba(0, 0, 0, 0.35);
     --lueur-bleue-douce: 14px 16px 42px rgba(72, 120, 253, 0.42), 10px 12px 28px rgba(0, 0, 0, 0.30);
 
     /* Animations */
     --transition: 200ms ease;
-    --transition-menu: 500ms ease;
+    --transition-menu: 300ms ease;
+    --rebond: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @media (min-width: 900px) {
@@ -57,22 +95,74 @@ body {
     display: flex;
     flex-direction: column;     /* pousse le pied de page en bas */
     font-family: var(--police);
-    line-height: 1.5;
+    line-height: 1.6;
     color: var(--texte);
     background-color: var(--fond);
-    /* léger halo bleu en haut de page, le fond reste noir */
-    background-image: radial-gradient(ellipse at top, rgba(72, 120, 253, 0.18), transparent 60%);
-    background-repeat: no-repeat;
-    background-size: 100% 700px;
+}
+
+/* fond animé : halos bleu nuit qui bougent très lentement derrière la page */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -25%;
+    z-index: -2;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 25% 20%, rgba(72, 120, 253, 0.26), transparent 32%),
+        radial-gradient(circle at 80% 35%, rgba(43, 89, 217, 0.20), transparent 38%),
+        radial-gradient(circle at 45% 80%, rgba(16, 32, 79, 0.85), transparent 50%);
+    animation: fond-anime 40s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+/* fine grille de points, plus visible en haut de la page */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1px);
+    background-size: 28px 28px;
+    -webkit-mask-image: linear-gradient(to bottom, #000000 0%, transparent 75%);
+    mask-image: linear-gradient(to bottom, #000000 0%, transparent 75%);
+}
+
+@keyframes fond-anime {
+    0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
+    50%  { transform: translate(5%, -4%) rotate(8deg) scale(1.1); }
+    100% { transform: translate(-4%, 4%) rotate(-5deg) scale(1.03); }
 }
 
 main {
     flex: 1;
 }
 
+/* titres : police plus grasse, tailles bien différentes */
+h1,
+h2,
+h3 {
+    font-family: var(--police-titres);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
 h1 {
     color: var(--texte);
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
     margin: 28px var(--marge-page) 8px;   /* aligné avec les cartes */
+}
+
+h2 {
+    font-size: 1.45rem;
+    font-weight: 600;
+}
+
+h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
 }
 
 /* petit trait bleu sous le titre de chaque page */
@@ -81,9 +171,14 @@ h1::after {
     display: block;
     width: 60px;
     height: 4px;
-    margin-top: 10px;
+    margin-top: 12px;
     border-radius: 2px;
     background-color: var(--accent);
+    box-shadow: 0 0 12px var(--accent-clair);
+}
+
+strong {
+    font-weight: 600;
 }
 
 a {
@@ -112,7 +207,9 @@ textarea:focus-visible {
 
 /* ---------- 3. En-tête et menu (commun) ---------- */
 header {
-    background-color: rgba(0, 0, 0, 0.92);
+    background-color: rgba(0, 0, 0, 0.72);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);  /* effet verre dépoli sur le fond animé */
     border-bottom: 1px solid rgba(72, 120, 253, 0.35);
     padding: 8px;
 }
@@ -131,7 +228,7 @@ nav ul {
     margin: 0;
     padding: 0;
     display: flex;
-    flex-wrap: wrap;            /* le menu passe à la ligne sur mobile */
+    flex-wrap: wrap;            /* le menu passe à la ligne (sans JavaScript) */
     justify-content: center;
     gap: 2px;
 }
@@ -141,44 +238,150 @@ nav ul li {
 }
 
 nav ul li a {
+    position: relative;
     display: block;
-    padding: 14px 14px;
-    color: var(--texte);
+    padding: 12px 10px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.9rem;          /* les 8 onglets tiennent sur une ligne dès 1280 px de large */
+    font-weight: 500;
     text-decoration: none;
     border-radius: var(--arrondi);
-    transition: background-color var(--transition-menu), box-shadow var(--transition-menu), transform var(--transition-menu);
+    transition: background-color var(--transition-menu), color var(--transition-menu);
+}
+
+/* trait sous l'onglet : il se déroule depuis le centre */
+nav ul li a::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 6px;
+    height: 3px;
+    border-radius: 2px;
+    background-color: var(--texte);
+    transform: scaleX(0);
+    transition: transform var(--transition-menu);
 }
 
 nav ul li a:hover {
-    background-color: var(--accent);
+    background-color: rgba(72, 120, 253, 0.22);
     color: var(--texte);
     text-decoration: none;
-    box-shadow: var(--lueur-blanche);
-    transform: scale(1.05);
 }
 
-/* onglet de la page en cours */
+nav ul li a:hover::after {
+    transform: scaleX(1);
+}
+
+/* onglet de la page en cours : texte blanc + trait bleu lumineux qui se déroule à l'ouverture de la page */
 nav ul li a.sur_cette_page {
-    background-color: var(--carte);
-    color: var(--texte-carte);
+    color: var(--texte);
+    font-weight: 700;
 }
 
-nav ul li a.sur_cette_page:hover {
-    background-color: var(--carte);
-    color: var(--texte-carte);
-    box-shadow: 4px 4px 0 var(--texte);
+nav ul li a.sur_cette_page::after {
+    background-color: var(--accent);
+    box-shadow: 0 0 10px var(--accent), 0 0 18px var(--accent-clair);
+    transform: scaleX(1);
+    animation: souligne 700ms var(--rebond) 300ms backwards;
 }
 
-@media (max-width: 600px) {
-    nav ul li a {
-        padding: 10px 12px;
+@keyframes souligne {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+}
+
+/* bouton « Menu » (burger) : caché, sauf sur téléphone avec JavaScript */
+.menu-burger {
+    display: none;
+}
+
+@media (max-width: 899px) {
+    /* le menu reste en haut, replié derrière le bouton « Menu » */
+    header.avec-burger {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    header.avec-burger .menu-burger {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 auto;
+        padding: 8px 18px;
+        background-color: transparent;
+        color: var(--texte);
+        border: 1px solid rgba(72, 120, 253, 0.6);
+        border-radius: 999px;
+        font-weight: 600;
+    }
+
+    header.avec-burger .menu-burger:hover {
+        transform: none;
+        background-color: rgba(72, 120, 253, 0.22);
+    }
+
+    /* les 3 barres du burger, qui deviennent une croix */
+    .burger-icone {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .burger-icone span {
+        display: block;
+        width: 18px;
+        height: 2px;
+        border-radius: 1px;
+        background-color: var(--texte);
+        transition: transform var(--transition-menu), opacity var(--transition-menu);
+    }
+
+    header.menu-ouvert .burger-icone span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    header.menu-ouvert .burger-icone span:nth-child(2) { opacity: 0; }
+    header.menu-ouvert .burger-icone span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* menu replié : hauteur 0, il se déplie en glissant */
+    header.avec-burger nav {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 400ms var(--rebond);
+    }
+
+    header.avec-burger nav ul {
+        min-height: 0;
+        overflow: hidden;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        visibility: hidden;     /* liens cachés = pas atteignables au clavier */
+        transition: visibility 0s 400ms;
+    }
+
+    header.avec-burger.menu-ouvert nav {
+        grid-template-rows: 1fr;
+    }
+
+    header.avec-burger.menu-ouvert nav ul {
+        visibility: visible;
+        padding-top: 8px;
+        transition-delay: 0s;
+    }
+
+    /* chaque lien garde la largeur de son texte : le trait reste sous le mot */
+    header.avec-burger nav ul li {
+        text-align: center;
+    }
+
+    header.avec-burger nav ul li a {
+        display: inline-block;
     }
 }
 
 
 /* ---------- 4. Pied de page (commun) ---------- */
 footer {
-    background-color: var(--fond);
+    background-color: rgba(0, 0, 0, 0.75);
     color: var(--texte-doux);
     text-align: center;
     padding: 16px 70px;         /* place pour le bouton retour en haut */
@@ -232,11 +435,13 @@ footer {
 
 /* ---------- 5. Bandeau d'introduction (haut de page, optionnel) ---------- */
 .hero {
-    margin: 28px var(--marge-page) 8px;
-    padding: 36px 32px;
+    margin: 32px var(--marge-page) 8px;
+    padding: 40px 36px;
     border-radius: var(--arrondi-carte);
     border: 1px solid rgba(72, 120, 253, 0.35);
-    background: linear-gradient(135deg, #10204f 0%, #000000 75%);
+    background: linear-gradient(135deg, rgba(16, 32, 79, 0.85) 0%, rgba(0, 0, 0, 0.55) 80%);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
     box-shadow: var(--lueur-bleue-douce);
 }
 
@@ -249,8 +454,81 @@ footer {
     max-width: 65ch;
 }
 
+.hero .bouton {
+    margin: 6px 6px 0 0;
+}
+
 .hero .bouton-secondaire {
     color: var(--texte);        /* bouton contour lisible sur fond sombre */
+}
+
+@media (max-width: 600px) {
+    .hero {
+        padding: 28px 22px;
+    }
+}
+
+/* petite ligne au-dessus du titre (ex. « Bienvenue sur mon Portfolio ») */
+.hero .hero-intro {
+    margin: 0 0 6px;
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* nom en grand, en dégradé blanc → bleu */
+.hero-nom {
+    width: fit-content;         /* le dégradé suit la longueur du nom */
+    font-size: clamp(2.6rem, 8vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    background: linear-gradient(90deg, var(--texte) 0%, var(--texte) 35%, #9db6ff 65%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* effet machine à écrire (script.js) : les lettres pas encore tapées gardent leur place */
+.machine .lettre {
+    visibility: hidden;
+}
+
+.machine .lettre.tapee {
+    visibility: visible;
+}
+
+/* curseur qui clignote après la dernière lettre */
+.curseur {
+    position: relative;
+    display: inline-block;
+    width: 0;
+}
+
+.curseur::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    bottom: 0.08em;
+    width: 0.09em;
+    height: 0.85em;
+    border-radius: 2px;
+    background-color: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+    animation: clignote 900ms steps(1) infinite;
+}
+
+/* à la fin : le curseur clignote encore 4 fois puis disparaît */
+.curseur.fin::after {
+    animation: clignote 900ms steps(1) 4 forwards;
+}
+
+@keyframes clignote {
+    0%   { opacity: 1; }
+    50%  { opacity: 0; }
+    100% { opacity: 0; }
 }
 
 
@@ -259,7 +537,7 @@ footer {
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--espace);
-    margin: 20px var(--marge-page);
+    margin: 24px var(--marge-page);
 }
 
 @media (min-width: 900px) {
@@ -269,14 +547,17 @@ footer {
 }
 
 .card {
+    position: relative;
     background: var(--carte);
     color: var(--texte-carte);
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    padding: 18px;
+    border: 1px solid rgba(72, 120, 253, 0.15);
+    padding: 22px;
     border-radius: var(--arrondi-carte);
     box-shadow: var(--ombre-carte);
-    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-    animation: apparition 500ms ease backwards;   /* les cartes apparaissent en glissant */
+    /* inclinaison 3D au survol : --incl-x et --incl-y sont réglés par script.js selon la souris */
+    transform: perspective(1000px) rotateX(var(--incl-x, 0deg)) rotateY(var(--incl-y, 0deg)) translateY(var(--souleve, 0px));
+    transition: transform 250ms ease, box-shadow var(--transition), border-color var(--transition);
+    animation: apparition 500ms ease backwards;   /* sans JavaScript : les cartes apparaissent au chargement */
 }
 
 .card:nth-child(2) { animation-delay: 80ms; }
@@ -287,18 +568,48 @@ footer {
 @keyframes apparition {
     from {
         opacity: 0;
-        transform: translateY(14px);
+        translate: 0 14px;
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        translate: 0 0;
     }
 }
 
+/* reflet de lumière qui suit la souris (position donnée par script.js) */
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--lumiere-x, 50%) var(--lumiere-y, 0%), rgba(72, 120, 253, 0.12), transparent 45%);
+    opacity: 0;
+    transition: opacity var(--transition);
+}
+
 .card:hover {
-    transform: translateY(-6px);
+    --souleve: -6px;
     border-color: var(--accent);
     box-shadow: var(--lueur-bleue);
+}
+
+.card:hover::after {
+    opacity: 1;
+}
+
+/* avec JavaScript : les cartes apparaissent en fondu quand on descend jusqu'à elles
+   (classe .apparue ajoutée par script.js, --delai = petit décalage entre cartes voisines) */
+.anim-cartes .card {
+    animation: none;
+    opacity: 0;
+    translate: 0 40px;
+    transition: opacity 700ms ease var(--delai, 0ms), translate 700ms var(--rebond) var(--delai, 0ms), transform 250ms ease, box-shadow var(--transition), border-color var(--transition);
+}
+
+.anim-cartes .card.apparue {
+    opacity: 1;
+    translate: 0 0;
 }
 
 .card h2 {
@@ -356,12 +667,12 @@ footer {
 
 .badge {
     display: inline-block;
-    padding: 4px 10px;
+    padding: 4px 12px;
     border-radius: 999px;
     background-color: var(--accent-tres-clair);
     color: var(--accent-fonce);
-    font-size: 0.85em;
-    font-weight: bold;
+    font-size: 0.82em;
+    font-weight: 600;
 }
 
 /* zone de boutons en bas de carte */
@@ -383,9 +694,9 @@ button,
     border-radius: var(--arrondi);
     padding: 9px 18px;
     font: inherit;
-    font-weight: bold;
+    font-weight: 600;
     cursor: pointer;
-    transition: transform var(--transition), box-shadow var(--transition);
+    transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
 }
 
 button:hover,
@@ -433,7 +744,7 @@ button:hover,
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    transition: transform var(--transition-menu), filter var(--transition-menu);
+    transition: transform 500ms ease, filter 500ms ease;
 }
 
 .galerie figure:hover img {
@@ -449,8 +760,9 @@ button:hover,
     padding: 8px 10px;
     background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
     color: var(--texte);
-    font-size: 0.9em;
-    font-weight: bold;
+    font-size: 0.85em;
+    font-weight: 600;
+    line-height: 1.3;
 }
 
 
@@ -477,6 +789,7 @@ button:hover,
         scroll-behavior: auto;
     }
 
+    /* plus de mouvement : fond fixe, pas d'inclinaison, pas de glissement */
     *,
     *::before,
     *::after {
@@ -484,11 +797,29 @@ button:hover,
         transition: none !important;
     }
 
-    /* le bouton ↑ garde un fondu doux, sans mouvement */
+    /* on garde seulement des fondus doux */
     .js .retour-haut {
         translate: none;
         scale: none;
         transition: opacity 300ms ease, visibility 300ms ease !important;
+    }
+
+    .anim-cartes .card {
+        translate: none;
+        transition: opacity 500ms ease !important;
+    }
+}
+
+/* à l'impression : tout est affiché */
+@media print {
+    .anim-cartes .card {
+        opacity: 1;
+        translate: none;
+    }
+
+    body::before,
+    body::after {
+        display: none;
     }
 }
 
