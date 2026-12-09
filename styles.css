@@ -652,24 +652,35 @@ button:hover,
     display: flex;
     gap: 12px;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 6px;
+    padding: 6px 8px;
+    border-radius: var(--arrondi);
+    transition: background-color var(--transition);
 }
 
+.cv-certif:hover {
+    background-color: var(--accent-tres-clair);
+}
+
+/* petite vignette, l'image entière sans la couper */
 .cv-certif img {
-    width: 110px;
-    height: 66px;
-    object-fit: contain;            /* image entière, sans la couper */
+    width: 72px;
+    height: 44px;
+    object-fit: contain;
     border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 6px;
+    background-color: var(--carte);
     flex-shrink: 0;
 }
 
 .cv-certif h3 {
-    margin: 0 0 2px;
-    font-size: 1.05em;
+    margin: 0;
+    font-size: 0.98em;
 }
 
 .cv-certif p {
     margin: 0;
+    font-size: 0.9em;
 }
 
 /* barres de niveau des langues */
@@ -739,7 +750,8 @@ button:hover,
 }
 
 .cv-pdf iframe {
-    height: 80vh;
+    height: 85vh;                   /* presque toute la hauteur de l'écran */
+    min-height: 600px;
 }
 
 /* ----- Page Certifications ----- */
